@@ -12,11 +12,12 @@ This page covers **x86-64 hosts with Debian 13, Ubuntu 26.04 or Arch Linux** (an
 them). Windows, macOS and ARM hosts come later.
 
 !!! note "What was tested"
-    The automatically built image of 2026-12-13 was booted with `run_qemu.sh` on an Arch Linux
-    host: login with `raspberry` and SSH, the Qt UI in the window, webconf and its websocket
-    bridge, sound through virtio-sound and PipeWire, OpenGL through virgl. Still *unverified*:
-    the qcow2 file (published with the next build), the window without OpenGL (`-n`), Way 2's
-    plain command line as written here, and the Debian/Ubuntu package lists (checked on the
+    The automatically built images of 2026-12-13 were booted on an Arch Linux host (QEMU 11.1),
+    both ways: with `run_qemu.sh` (the `.img.zst` and the qcow2) and with Way 2's plain command
+    line as written here (the qcow2 and its overlay). Checked: login with `raspberry` and SSH,
+    the Qt UI in the window, webconf and its websocket bridge, sound through virtio-sound and
+    PipeWire, OpenGL through virgl, and the window without OpenGL (the Qt UI renders with Mesa's
+    llvmpipe in the guest). Still *unverified*: the Debian/Ubuntu package lists (checked on the
     package sites, not installed on those systems).
 
 ## What you need
@@ -90,7 +91,7 @@ cd zynthian-ui
 tools/run_qemu.sh -R 1280x800
 ```
 
-The first start downloads about 1 GB (`zynthian-qemu-amd64.img.zst`) into
+The first start downloads about 1.5 GB (`zynthian-qemu-amd64.img.zst`) into
 `~/.cache/nura-builds` and unpacks it to an 8 GB disk there (sparse: it takes less). Later
 starts boot the same disk, with your changes. The terminal shows the VM's serial console and the
 ports:
@@ -106,7 +107,7 @@ Useful options (`tools/run_qemu.sh -h` lists all):
 |---|---|
 | `-R WxH` | the screen size, default `800x480` (the V5 kit's display), e.g. `1280x800`, `1024x600` |
 | `-A hda` | an emulated Intel HDA sound card instead of virtio-sound (QEMU older than 8.2); `-A none` no sound |
-| `-n` | no OpenGL on the host: the guest renders in software (slow) |
+| `-n` | no OpenGL on the host: the guest renders in software (Mesa llvmpipe; usable, more CPU load) |
 | `-u` | download a newer image and start from it (discards the VM's changes) |
 | `-r` | start again from a fresh copy of the downloaded image |
 | `-p PORT`, `-w PORT` | other host ports for SSH and webconf (default 2222 and 8080, or the next free one) |
@@ -116,8 +117,8 @@ Closing the window stops the VM (better: shut zynthian down from its menu, or
 
 ## Way 2: plain QEMU
 
-The same VM with QEMU alone. Download the qcow2 disk (*unverified*: published with the next
-image build; QEMU 5.1 or newer):
+The same VM with QEMU alone. Download the qcow2 disk (about 1.8 GB, an 8 GB disk inside;
+QEMU 5.1 or newer):
 
 ```sh
 curl -LO https://github.com/hjanetzek/nura-builds/releases/download/zynthian-latest/zynthian-qemu-amd64.qcow2
@@ -125,7 +126,9 @@ qemu-img create -f qcow2 -b zynthian-qemu-amd64.qcow2 -F qcow2 zynthian-vm.qcow2
 ```
 
 The second line makes an overlay: the VM writes into `zynthian-vm.qcow2`, the download stays
-untouched (delete the overlay to start fresh). Until the qcow2 is published, take the raw image:
+untouched (delete the overlay to start fresh). The overlay also boots with `run_qemu.sh
+zynthian-vm.qcow2` (the script's settings, its free-port search). Instead of the qcow2 you can
+take the raw image, which `run_qemu.sh` uses:
 
 ```sh
 curl -LO https://github.com/hjanetzek/nura-builds/releases/download/zynthian-latest/zynthian-qemu-amd64.img.zst
@@ -155,12 +158,16 @@ qemu-system-x86_64 -nodefaults -machine q35 -enable-kvm -cpu host -smp 4 -m 4G \
 - **Screen size**: the zynthian session reads it from `-smbios type=1,sku=nura-screen=WxH`; keep
   `xres`/`yres` the same.
 - **No OpenGL** on the host: `-device virtio-vga,xres=1280,yres=800 -display gtk,show-cursor=on`
-  (the guest renders in software; *unverified* with the Qt UI).
+  (the guest renders in software with Mesa's llvmpipe; the Qt UI works, with more CPU load).
 - **Sound**: QEMU older than 8.2: `-device intel-hda -device hda-duplex,audiodev=snd` instead of
   `virtio-sound-pci`; QEMU older than 8.1 (or no PipeWire): `-audiodev pa,id=snd`. No sound:
   leave out both lines.
-- The ports listen on your own machine only (`127.0.0.1`); `-serial mon:stdio` puts the
-  console in the terminal (`Ctrl-A x` quits QEMU).
+- The ports listen on your own machine only (`127.0.0.1`). If 2222 or 8080 is taken on your
+  machine, QEMU stops with `Could not set up host forwarding rule`: change the first number of
+  that `hostfwd` (e.g. `hostfwd=tcp:127.0.0.1:8081-:8080`, then webconf is
+  <http://localhost:8081>). `run_qemu.sh` picks the next free port itself.
+- `-serial mon:stdio` puts the console in the terminal (`Ctrl-A x` quits QEMU, `Ctrl-A c`
+  switches to QEMU's monitor and back).
 
 ## First steps
 
