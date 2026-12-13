@@ -11,3 +11,4 @@ Short introductions to the fork's development tools. Each page links to the full
 | [sync_ui.sh](sync-ui.md) | copy a checkout to a device or VM and restart the UI |
 | [Tests](tests.md) | the test suite, run in a VM of its own |
 | [The strand model](strands.md) | how the fork's history is kept as feature strands on top of upstream |
+| [How releases work](releases.md) | releases cut from zynthian-ease, their tags, `main` builds and the testing channel |
