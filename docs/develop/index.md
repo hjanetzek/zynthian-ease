@@ -1,4 +1,4 @@
-# Developers
+# Develop
 
 Short introductions to the fork's development tools. Each page links to the full docs in the
 [zynthian-ui fork](https://github.com/hjanetzek/zynthian-ui/blob/main/docs/) for depth.
