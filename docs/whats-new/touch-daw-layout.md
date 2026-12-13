@@ -19,9 +19,9 @@ open:
 The default layout, **Keypad**, stays as it was: it is the one for the kits (V4, V5, Z2) and
 for the docked touch keypad.
 
-=== "Enterprise"
+=== "EASE"
 
-    ![Chain control in the touch DAW layout, Enterprise theme](../assets/screens/vm/enterprise-chain-pane.png)
+    ![Chain control in the touch DAW layout, EASE theme](../assets/screens/vm/enterprise-chain-pane.png)
 
 === "tk"
 
@@ -32,7 +32,7 @@ for the docked touch keypad.
     ![The launcher (pads) in the touch DAW layout, Slate theme](../assets/screens/vm/slate-launcher.png)
 
 !!! info "About these screenshots"
-    Taken in a test VM with zynthian's demo content, at 1280x800. In the Enterprise and tk
+    Taken in a test VM with zynthian's demo content, at 1280x800. In the EASE and tk
     ones the options button is still drawn as **•••**; current builds label it **OPT**, as the
     Slate launcher shows. Some show the VM's mouse pointer.
 

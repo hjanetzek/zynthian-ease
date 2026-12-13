@@ -43,6 +43,6 @@ the fork's repositories below.
 ## This site
 
 Built with [MkDocs](https://www.mkdocs.org) and [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/).
-Its look follows the Qt UI's Enterprise theme (its colours and bar shapes; the
+Its look follows the Qt UI's EASE theme (its colours and bar shapes; the
 [Antonio](https://fonts.google.com/specimen/Antonio) typeface, SIL Open Font License).
 Screenshots come from the Qt UI's theme playground (fake data) and from test VMs.

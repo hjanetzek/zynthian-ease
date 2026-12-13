@@ -10,7 +10,7 @@ slim rows at a comfortable finger size. Menus opened from it (Chain Options, a p
 options, MIDI and audio input / output, presets and banks) appear on the right, in the
 **control pane**, while the chain pane stays visible.
 
-=== "Enterprise"
+=== "EASE"
 
     ![Chain pane with the Grid layout](../assets/screens/enterprise-chain-pane.png)
 
@@ -32,7 +32,7 @@ options, MIDI and audio input / output, presets and banks) appear on the right, 
   there.
 - The **view button** at the top left shows or hides the pane (remembered).
 
-=== "Enterprise"
+=== "EASE"
 
     ![Chain Options in the control pane](../assets/screens/enterprise-chain-options-pane.png)
 

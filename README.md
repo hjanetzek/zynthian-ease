@@ -27,7 +27,7 @@ GitHub Pages must be set to "GitHub Actions" as its source (Settings > Pages).
 `tools/screenshots.sh [ZYNTHIAN_UI_CHECKOUT]` regenerates `docs/assets/screens/*.png` from
 zynthian-ui's theme playground, offscreen (fake data, no zynthian running), at the Duet's
 1280x800 logical size, reduced to 256 colours (ImageMagick). The list is in the script
-(Enterprise, tk and Slate: mixer and launcher in the touch DAW layout, chain control with the
+(EASE, tk and Slate: mixer and launcher in the touch DAW layout, chain control with the
 chain pane, Chain Options in the control pane; the Grid layout, the keypad layout, the
 arranger). Default checkout: `../zynthian-ui`. Commit the PNGs it changes.
 
@@ -38,7 +38,7 @@ changes.
 
 ## Look
 
-The site follows the Qt UI's **Enterprise** theme (zynthian-ui `zynqt/qml/+enterprise/Theme.qml`):
+The site follows the Qt UI's **EASE** theme (zynthian-ui `zynqt/qml/+enterprise/Theme.qml`):
 its palette tokens as CSS variables, pill keys with dark labels as the tabs, the mauve frame
 (the elbow) as the header bar and the navigation's column, section pills before the headings,
 and its narrow typeface Antonio (SIL OFL) for headings, with Barlow for text and JetBrains Mono

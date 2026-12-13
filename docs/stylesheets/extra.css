@@ -1,4 +1,4 @@
-/* The site's look, after the Qt UI's "enterprise" theme (zynthian-ui zynqt/qml/+enterprise/
+/* The site's look, after the Qt UI's EASE theme (zynthian-ui zynqt/qml/+enterprise/
    Theme.qml): its palette tokens, pill keys with dark labels, mauve section bars, a curved frame
    (the elbow) around the content, and its narrow face (Antonio, SIL OFL, from Google Fonts).
    Only the theme's own colours and shapes; no franchise names, logos or artwork.
@@ -7,7 +7,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&display=swap");
 
 :root {
-  /* enterprise's tokens */
+  /* EASE's tokens */
   --ent-orange: #fe972c;     /* text, keyText, nodeSynth */
   --ent-peach: #ffb366;      /* buttonOn */
   --ent-mauve: #9a72a0;      /* elbowColor */

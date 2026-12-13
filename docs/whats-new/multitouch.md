@@ -15,7 +15,7 @@ instrument rather than a menu:
 - **Hold COPY or PASTE** and tap pads with another finger
   ([pads by touch](pads-by-touch.md)).
 
-![The Qt UI on a Lenovo Duet tablet, Enterprise theme: four fingers hold a chord on FM1Player's own widget](../assets/screens/duet/enterprise-fm1player.webp)
+![The Qt UI on a Lenovo Duet tablet, EASE theme: four fingers hold a chord on FM1Player's own widget](../assets/screens/duet/enterprise-fm1player.webp)
 
 Many touch screens can't do that: the resistive or single-touch screens of many kits, or a
 mouse on a desktop. The UI knows which kind it runs on and then offers **single-touch ways**

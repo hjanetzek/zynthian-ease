@@ -14,7 +14,7 @@ and has **themes**: the look changes, the layout and behaviour stay the same.
 - **Slate**: a flat, dark design system with a palette of six role colours (red selection,
   green confirm, orange toggles, blue controls, purple MIDI). Its look is compatible with the
   Electra One controller's screen.
-- **Enterprise**: pill-shaped keys with dark labels, coloured section bars and a curved frame
+- **EASE**: pill-shaped keys with dark labels, coloured section bars and a curved frame
   whose colour tells the screen family.
 - Also: classic, galactica and v4 (made for the 480x320 V4 display).
 
@@ -26,9 +26,9 @@ and has **themes**: the look changes, the layout and behaviour stay the same.
 
     ![eDrumSynth's widget on the Duet, Slate theme (its MOD page)](../assets/screens/duet/slate-edrumsynth.webp)
 
-=== "Enterprise"
+=== "EASE"
 
-    ![eDrumSynth's widget on the Duet, Enterprise theme, with the panel keys at the left](../assets/screens/duet/enterprise-edrumsynth.webp)
+    ![eDrumSynth's widget on the Duet, EASE theme, with the panel keys at the left](../assets/screens/duet/enterprise-edrumsynth.webp)
 
 ## How to use it
 

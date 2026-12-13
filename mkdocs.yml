@@ -21,7 +21,7 @@ theme:
   icon:
     repo: fontawesome/brands/github
   palette:
-    # Dark first and by default, whatever the system prefers: the Enterprise look
+    # Dark first and by default, whatever the system prefers: the EASE look
     # (stylesheets/extra.css). The light scheme is a usable variant (darker accents).
     - scheme: slate
       primary: custom

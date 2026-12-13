@@ -7,7 +7,7 @@ have rough edges.
 
 | Feature | Status | In short |
 |---|---|---|
-| [Qt UI and themes](qt-ui-themes.md) | <span class="status experimental">experimental</span> | a Qt Quick UI next to the Tk UI, same engines and snapshots; themes tk, Slate, Enterprise and more |
+| [Qt UI and themes](qt-ui-themes.md) | <span class="status experimental">experimental</span> | a Qt Quick UI next to the Tk UI, same engines and snapshots; themes tk, Slate, EASE and more |
 | [Touch DAW layout](touch-daw-layout.md) | <span class="status experimental">experimental</span> | a bottom bar, side sheets and a chain pane for tablets without a kit |
 | [Chain pane and control pane](chain-pane.md) | <span class="status experimental">experimental</span> | chain control's processors in a column, menus beside it |
 | [Grid layout and modulation](grid-layout.md) | <span class="status experimental">experimental</span> | chain control as pages of 6x6 controls; LFO / CC modulation of controllers |
@@ -16,9 +16,9 @@ have rough edges.
 | [Screen scaling and finger size](scaling.md) | <span class="status experimental">experimental</span> | make everything larger or smaller; touch targets in millimetres |
 | [Multitouch](multitouch.md) | <span class="status experimental">experimental</span> | chords and two-handed play on a multitouch screen; single-touch ways for the rest |
 
-=== "Enterprise"
+=== "EASE"
 
-    ![The launcher, Enterprise theme](../assets/screens/enterprise-launcher-daw.png)
+    ![The launcher, EASE theme](../assets/screens/enterprise-launcher-daw.png)
 
 === "tk"
 
