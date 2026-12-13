@@ -8,7 +8,7 @@ session, PipeWire, the packaged engines and LV2 plugins and webconf. The zynthia
 in a window on your desktop; mouse and keyboard work as touch and keys, sound goes to your
 desktop's audio.
 
-This page covers **x86-64 hosts with Debian/Ubuntu or Arch Linux** (and distributions based on
+This page covers **x86-64 hosts with Debian 13, Ubuntu 26.04 or Arch Linux** (and distributions based on
 them). Windows, macOS and ARM hosts come later.
 
 !!! warning "Written ahead of the next image"
@@ -41,23 +41,22 @@ them). Windows, macOS and ARM hosts come later.
 
 ### Packages
 
-=== "Debian / Ubuntu"
+=== "Debian 13"
 
     ```sh
     sudo apt install qemu-system-x86 qemu-system-gui qemu-system-modules-opengl qemu-utils ovmf zstd git curl
     ```
 
-    For **Debian 13 (trixie)** and **Ubuntu 24.04 / 26.04**. The package contents were checked on
-    packages.debian.org and packages.ubuntu.com: the GTK window and the PulseAudio and PipeWire
-    sound outputs are in `qemu-system-gui`, the OpenGL (virgl) parts in
-    `qemu-system-modules-opengl`. The firmware is then `/usr/share/ovmf/OVMF.fd` (Debian 13,
-    Ubuntu 24.04; in Ubuntu 26.04's `ovmf` package it wasn't found, *unverified* where it is).
-    Trixie has QEMU 10.0, Ubuntu 24.04 QEMU 8.2: both have virtio-sound and PipeWire output.
+    Debian 13 (trixie) has QEMU 10.0. The firmware is then `/usr/share/ovmf/OVMF.fd`.
 
-    Debian 12 (bookworm) has QEMU 7.2 and no `qemu-system-modules-opengl` (leave it out: the
-    OpenGL parts are in `qemu-system-gui` and `qemu-system-common` there); it lacks virtio-sound
-    (use `-A hda` below) and the PipeWire output (`run_qemu.sh` then uses the PulseAudio one,
-    which `pipewire-pulse` serves on a PipeWire desktop).
+=== "Ubuntu 26.04"
+
+    ```sh
+    sudo apt install qemu-system-x86 qemu-system-gui qemu-system-modules-opengl qemu-utils ovmf-generic zstd git curl
+    ```
+
+    Ubuntu 26.04 LTS has QEMU 10.2. The firmware is in `ovmf-generic` there (the `ovmf` package
+    itself holds only its docs): `/usr/share/ovmf/OVMF.fd`.
 
 === "Arch Linux"
 
@@ -67,6 +66,18 @@ them). Windows, macOS and ARM hosts come later.
 
     `qemu-desktop` brings the GTK window, the OpenGL display modules, PipeWire audio and
     `qemu-img`. The firmware is then `/usr/share/edk2/x64/OVMF.4m.fd`.
+
+
+The package contents were checked on packages.debian.org and packages.ubuntu.com (not installed
+on those systems): the GTK window and the PipeWire and PulseAudio sound outputs are in
+`qemu-system-gui`, the OpenGL (virgl) parts in `qemu-system-modules-opengl`.
+
+??? note "Older releases"
+    Ubuntu 24.04 (QEMU 8.2): as Ubuntu 26.04, with `ovmf` instead of `ovmf-generic`.
+    Debian 12 (QEMU 7.2): leave out `qemu-system-modules-opengl` (its OpenGL parts are in
+    `qemu-system-gui` and `qemu-system-common` there); it has no virtio-sound (use `-A hda`
+    below) and no PipeWire output (`run_qemu.sh` then uses the PulseAudio one, which
+    `pipewire-pulse` serves on a PipeWire desktop).
 
 ## Way 1: with `run_qemu.sh`
 
