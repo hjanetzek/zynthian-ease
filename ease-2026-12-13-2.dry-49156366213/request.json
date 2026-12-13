@@ -1,0 +1,88 @@
+{
+ "schema": 1,
+ "key": "ease-2026-12-13-2.dry-49156366213",
+ "release": "ease-2026-12-13-2",
+ "dry_run": true,
+ "date": "2026-12-13T19:56:41Z",
+ "spec": {
+  "repo": "hjanetzek/zynthian-ease",
+  "path": "releases/release.yml",
+  "commit": "946e73635b9171f2ce2d7daeea479de25aed7067"
+ },
+ "run": "https://github.com/hjanetzek/zynthian-ease/actions/runs/49156366213",
+ "components": {
+  "anton-ctrl": {
+   "repo": "hjanetzek/anton-ctrl",
+   "ref": "main",
+   "commit": "a88b354983ec780fcd1c076bc38b13f5f75a0a9a"
+  },
+  "edrumsynth-lv2": {
+   "repo": "hjanetzek/mdt-lv2",
+   "ref": "main",
+   "commit": "1947b02d84c94dae956fe22f6ff952da03a3a8d8"
+  },
+  "fm1player-lv2": {
+   "repo": "hjanetzek/fm1player-zynthian",
+   "ref": "device-panel",
+   "commit": "d702447f0cddeddaf377009807e16f38507202d4"
+  },
+  "mdt-va-lv2": {
+   "repo": "hjanetzek/mdt-lv2",
+   "ref": "c25cd617ecbf4d72d15358a3a4d4b28a2830fd9b",
+   "commit": "c25cd617ecbf4d72d15358a3a4d4b28a2830fd9b"
+  },
+  "uniwidgets": {
+   "repo": "hjanetzek/uniwidgets",
+   "ref": "v0.2.0",
+   "commit": "8ef3fde5d420bc6960dabe53b9f28d0b7e6fc868"
+  },
+  "zyncoder": {
+   "repo": "hjanetzek/zyncoder",
+   "ref": "nura",
+   "commit": "f83995040e7230a9caa169212b4adf02f98f1918"
+  },
+  "zynthian-jalv": {
+   "repo": "hjanetzek/jalv",
+   "ref": "nura",
+   "commit": "4af575c263f0b32facce1a8909bf69707d00ba76"
+  },
+  "zynthian-packages": {
+   "repo": "hjanetzek/zynthian-packages",
+   "ref": "nura",
+   "commit": "e062e1ef6968f50d2391d0295f200c57de962dda"
+  },
+  "zynthian-ui": {
+   "repo": "hjanetzek/zynthian-ui",
+   "ref": "main",
+   "commit": "67951c080deb30399e39a3d0ad625b43e86fd9be"
+  },
+  "zynthian-webconf": {
+   "repo": "hjanetzek/zynthian-webconf",
+   "ref": "nura",
+   "commit": "12fe9c0a2f3638b3165693196aa5af56442005b0"
+  }
+ },
+ "builders": {
+  "arch": {
+   "repo": "hjanetzek/arch-builds",
+   "arches": [
+    "x86_64",
+    "aarch64"
+   ],
+   "images": {}
+  },
+  "nura": {
+   "repo": "hjanetzek/nura-builds",
+   "arches": [
+    "aarch64",
+    "x86_64",
+    "armv7"
+   ],
+   "images": {
+    "x86_64": [
+     "qemu-amd64"
+    ]
+   }
+  }
+ }
+}
