@@ -9,13 +9,12 @@ jalv, data, engines from the [Arch](arch.md) or [Nura](nura.md) packages): nothi
 ## Get the code
 
 ```sh
-git clone https://github.com/hjanetzek/zynthian-ui
-git clone https://github.com/zynthian/zyncoder        # next to it: zynthian-ui's zyncoder link
+git clone -b main https://github.com/hjanetzek/zynthian-ui     # the fork's default branch is tomita
+git clone -b nura https://github.com/hjanetzek/zyncoder         # next to it: zynthian-ui's zyncoder link
 cd zynthian-ui
 ```
 
-<span class="todo">TODO</span> Confirm which zyncoder matches the fork's main branch: upstream's,
-or the fork [hjanetzek/zyncoder](https://github.com/hjanetzek/zyncoder) (its `nura` branch).
+The fork's `main` goes with the zyncoder fork's `nura` branch (the one the packages are built from).
 
 ## Run it
 
