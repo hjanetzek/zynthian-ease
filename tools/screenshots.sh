@@ -27,7 +27,8 @@ trap 'rm -rf "$tmp"' EXIT
 # In the daw layout the playground's bar stand-in (the bar's height: 800 / 12 = 67 px) is cut off.
 shot() {
 	name=$1; shift
-	QT_QPA_PLATFORM=offscreen "$pg" --no-reload --preset 3 "$@" --shot "$tmp/$name.png" >/dev/null
+	# audio chains only: MIDI-only chains have no mixer strip header / fader yet
+	QT_QPA_PLATFORM=offscreen "$pg" --no-reload --preset 3 --set midiOnly=0 "$@" --shot "$tmp/$name.png" >/dev/null
 	chop=
 	case " $* " in *" --layout daw "*) chop="-gravity South -chop 0x67" ;; esac
 	# 256 colours, no dither (flat UI colours), metadata stripped: keeps the repository small
