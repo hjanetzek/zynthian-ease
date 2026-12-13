@@ -7,6 +7,11 @@ engines and the LV2 plugins of zynthian's factory snapshots as pacman packages f
 (x86_64) and Arch Linux ARM (aarch64), and publishes them as a signed repository. zynthian then
 runs as a normal desktop application, as your user, in a window.
 
+<!-- ease:current-release --> The [Releases](../releases.md) page lists the Arch package versions
+of each release. The repository follows zynthian-ui's `main` between releases (each push to
+`main` is built and published), so `pacman -Syu` can bring a newer `zynthian-ui` than the
+release's.
+
 !!! note "Tested in containers and a VM"
     All factory snapshots load and play in CI, and the steps below were tried in a KDE Plasma
     desktop in a virtual machine; not yet on a desktop computer with real audio hardware.
@@ -44,6 +49,19 @@ default) or **zynthian (Qt)**. In a terminal: `zynthian-desktop`.
 
 Optional packages: `zynthian-webconf`, `drivenbymoss`, `zynthian-lv2-plugins` (all of
 zynthian's default LV2 plugins, about 70 packages).
+
+## The newest state: zynthian-ui-testing
+
+`zynthian-ui-testing` is zynthian-ui built from its branch `testing` (work in progress, ahead of
+`main` and of the releases). It replaces `zynthian-ui`:
+
+```sh
+sudo pacman -S zynthian-ui-testing    # pacman asks to remove zynthian-ui: answer y
+sudo pacman -S zynthian-ui            # back to main
+```
+
+Then start zynthian again; the configuration, snapshots and presets stay. More: arch-builds'
+[desktop.md](https://github.com/hjanetzek/arch-builds/blob/main/docs/desktop.md#the-testing-branch-zynthian-ui-testing).
 
 ## Back to upstream
 

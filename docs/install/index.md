@@ -1,5 +1,11 @@
 # Install & try
 
+<!-- ease:current-release --> The Nura images and packages, the QEMU image and the Arch Linux
+packages are built from the same commits for each release; see [Releases](../releases.md) for
+what is in it. Between releases they follow zynthian-ui's `main`, and `zynthian-ui-testing` has
+the newest work in progress ([Nura](nura.md#the-newest-state-zynthian-ui-testing),
+[Arch Linux](arch.md#the-newest-state-zynthian-ui-testing)).
+
 Five ways to run the fork, from the least to the most effort:
 
 | Way | For | Effort |

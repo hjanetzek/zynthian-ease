@@ -8,6 +8,10 @@ session, PipeWire, the packaged engines and LV2 plugins and webconf. The zynthia
 in a window on your desktop; mouse and keyboard work as touch and keys, sound goes to your
 desktop's audio.
 
+The image is nura-builds' newest build (release `zynthian-latest`): the one of the current
+[release](../releases.md) or, after later pushes to zynthian-ui's `main`, a newer one. <!-- ease:current-release -->
+The Releases page lists its image's sha256.
+
 This page covers **x86-64 hosts with Debian 13, Ubuntu 26.04 or Arch Linux** (and distributions based on
 them). Windows, macOS and ARM hosts come later.
 
@@ -179,6 +183,18 @@ qemu-system-x86_64 -nodefaults -machine q35 -enable-kvm -cpu host -smp 4 -m 4G \
 - **SSH**: `ssh -p 2222 user@localhost`.
 - **Remote control over the websocket** (CUIAs, the screen state): through webconf's bridge,
   `ws://localhost:8080/zynws`. The UI's own websocket (port 8370) listens inside the VM only.
+
+## The newest state
+
+The image has the `zynthian-ui` package (zynthian-ui's `main`). The work in progress of its
+`testing` branch is the package `zynthian-ui-testing`; in the VM (SSH or the console):
+
+```sh
+sudo apk update && sudo apk add zynthian-ui-testing && sudo systemctl restart tinydm
+```
+
+Back: `sudo apk del zynthian-ui-testing && sudo apk add zynthian-ui`, then restart the session the
+same way. More: [Nura: the newest state](nura.md#the-newest-state-zynthian-ui-testing).
 
 ## Limits
 

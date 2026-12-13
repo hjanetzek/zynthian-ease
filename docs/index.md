@@ -22,6 +22,8 @@ user interface with themes and a touch layout, packages for
   [multitouch](whats-new/multitouch.md).
 - **[Install & try](install/index.md)**: Nura images and packages, Arch Linux packages, trying
   the Qt UI on ZynthianOS, running it on a desktop from a checkout.
+- **[Releases](releases.md)**: <!-- ease:current-release --> What each release contains:
+  components, commits, tags, package versions, images.
 - **[Developers](developers/index.md)**: the theme playground, writing themes, the QEMU VMs,
   `sync_ui.sh`, tests and how the fork's history is kept on top of upstream.
 - **[uniwidgets](uniwidgets/index.md)**: one widget definition for zynthian's Tk and Qt UIs.
