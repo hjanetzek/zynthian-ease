@@ -11,14 +11,13 @@ desktop's audio.
 This page covers **x86-64 hosts with Debian 13, Ubuntu 26.04 or Arch Linux** (and distributions based on
 them). Windows, macOS and ARM hosts come later.
 
-!!! warning "Written ahead of the next image"
-    The image is now built automatically (weekly and after each zynthian-ui release); the first
-    image of that build is still to come. Marked *unverified* below: the qcow2 file (published
-    with that build), the password `raspberry` (the image available until then has `147147`),
-    sound through virtio-sound in the guest, and the window without OpenGL (`-n`). Way 1 is what
-    the developers use every day on Arch Linux (with the image of 2026-11-08); Way 2's command line
-    mirrors it but was not run as written here, and the Debian/Ubuntu package lists were checked on
-    the package sites, not installed on those systems.
+!!! note "What was tested"
+    The automatically built image of 2026-12-13 was booted with `run_qemu.sh` on an Arch Linux
+    host: login with `raspberry` and SSH, the Qt UI in the window, webconf and its websocket
+    bridge, sound through virtio-sound and PipeWire, OpenGL through virgl. Still *unverified*:
+    the qcow2 file (published with the next build), the window without OpenGL (`-n`), Way 2's
+    plain command line as written here, and the Debian/Ubuntu package lists (checked on the
+    package sites, not installed on those systems).
 
 ## What you need
 
@@ -167,7 +166,7 @@ qemu-system-x86_64 -nodefaults -machine q35 -enable-kvm -cpu host -smp 4 -m 4G \
 
 - The zynthian UI starts in the window by itself (about a minute at the first boot, which
   grows the disk). Click and drag for touch; `Ctrl+Alt+G` releases the mouse.
-- **Login**: user `user`, password `raspberry` (*unverified*; the image of 2026-11-08 has
+- **Login**: user `user`, password `raspberry` (the image of 2026-11-08 has
   `147147`). The VM's name is `nura-zynthian`.
 - **webconf**: <http://localhost:8080> (port 8080 in the VM, not 80).
 - **SSH**: `ssh -p 2222 user@localhost`.
