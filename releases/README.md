@@ -42,7 +42,8 @@ release.yml (push of the spec, or by hand)
         builder: {name, arches, images}}
 
 nura-builds / arch-builds ease-release.yml
-  components checked against the recipes, built (dry run: built, not published)
+  recipes moved to the commits (recipe-move.py; dry run: on a temporary branch), checked,
+  built (dry run: built, not published)
   build manifest -> release ease-manifests, <key>.json
   repository_dispatch ease-built -> zynthian-ease (also on failure)
        {release, key, builder, status, manifest_url, run_url, dry_run}
@@ -71,13 +72,18 @@ release once all reports are green.
 - zynthian-ui, zyncoder, zynthian-webconf, zynthian-packages: nura-builds builds them from
   checkouts at the commit. arch-builds moves its recipes there with a commit on its `main`
   (`track-branches.sh --ref`). In a dry run the move goes to a temporary branch instead.
-- zynthian-jalv: nura-builds' recipe pins it, while arch-builds tracks it (moved as above).
+- zynthian-jalv: nura-builds' recipe pins it (moved as below), while arch-builds tracks it
+  (moved as above).
 - uniwidgets, fm1player-lv2, edrumsynth-lv2, mdt-va-lv2, anton-ctrl: the recipes pin a commit
-  or tag, and both builders **check** that it is the requested commit. If it isn't, the builder
-  fails before building, with a message that names the recipe. Move the recipe first (a commit in
-  nura-builds/arch-builds, or the component's own release workflow, e.g. `mdt-release.yml`,
-  `anton-ctrl-release.yml`), then cut the release. Moving recipes automatically is the next step,
-  not done yet.
+  or tag, and both builders **move** them to the requested commit (`recipe-move.py`, the same
+  script in both; nura-builds' docs/release-manifest.md, "Recipe moves"): `_commit`, the version
+  in the recipe's scheme, the checksums of the new archives, fm1player-lv2's firmware archives
+  from its `firmware-sources.txt`. One commit per recipe on the builder's `main`
+  (`<pkg> <version>: <repo> commit <sha> (ease-release <release>)`), in a dry run on its
+  temporary branch. uniwidgets is released from tags: its ref must be a `v<version>` tag, or a
+  commit that has one. A commit **older** than the recipe's fails the builder before building
+  (versions only go up; see "Rollbacks and limits"), and so does a recipe the script has no
+  handler for: move such a recipe by a commit in the builder first.
 - Components not in the spec are built as the builders' recipes have them, and their manifests
   record them (commits, versions).
 
@@ -90,8 +96,8 @@ published to nura-builds' `zynthian-latest`), and optionally `aarch64: [zynthian
 Pi kits' images. They are listed in nura-builds' manifest and in `images` here. A release that
 asks for images fails without them. arch-builds builds no images in releases.
 
-**Dry runs** build everything (nura-builds: all architectures and the images, as run artifacts;
-arch-builds: the recipe moves on a temporary branch, the builds) but publish nothing, tag nothing
+**Dry runs** build everything (both builders: the recipe moves on a temporary branch; nura-builds:
+all architectures and the images, as run artifacts; arch-builds: the builds) but publish nothing, tag nothing
 and commit nothing to `main`. Their manifests go to the builders' `ease-manifests` as
 `<name>.dry-<run id>.json`. In the summary of the last `release-report` run you find the merged
 result and the list of tags it would set (existing ones are checked, read-only). A dry run
@@ -175,12 +181,21 @@ per component the source repository, commit, ref and recipe, and per architectur
 - **Rollback**: a spec that names an older tag (`zynthian-ui: ease-2026-12-13`) builds that
   commit. The package versions come from the commit's time, so the older commit gets a *lower*
   version. nura-builds would publish it, but devices won't downgrade to it. arch-builds refuses,
-  because its versions only go up and a tracked recipe can't go back. A real rollback needs a
-  version scheme per release (nura-builds' docs/release-channels.md, "Rollback"). Until then,
-  roll back by fixing forward: revert on the branch, then release.
-- **Between releases** the package repositories keep moving. Every zynthian-ui `main` push is
-  still built and published by both builders (`zynthian-release.yml`, no manifest, no tags), and
-  so are plugin sets and kernels. A release is its manifest, its tags and its image, not a frozen
+  because its versions only go up and a tracked recipe can't go back. A recipe-pinned component
+  (uniwidgets, fm1player-lv2, ...) at an older commit than its recipe fails both builders
+  (`recipe-move.py`: "... is older than the recipe's ...: versions only go up"). A real rollback
+  needs a version scheme per release (nura-builds' docs/release-channels.md, "Rollback"). Until
+  then, roll back by fixing forward: revert on the branch, then release.
+- **Recipe moves stay**: a release whose build fails after the moves keeps the moved recipes on
+  the builders' `main` (the versions only went up). A recipe-pinned component the builders'
+  `recipe-move.py` doesn't know (a new kind of recipe) needs a handler there, or a recipe commit
+  by hand before the release. A firmware repository added to or removed from fm1player-lv2's
+  `firmware-sources.txt` needs a recipe edit by hand.
+- **Between releases** the package repositories keep moving. zynthian-ui `main` pushes are no
+  releases (confirmed by the user, 2026-12-13): both builders still build and publish the `main`
+  packages (`zynthian-release.yml`; nura-builds also the QEMU image), without manifest or tags.
+  Releases are cut only here. zynthian-ui `testing` pushes still build `zynthian-ui-testing`
+  directly. Plugin sets and kernels are published as they change too. A release is its manifest, its tags and its image, not a frozen
   repository: devices that follow the repository get `main`. Release channels are the next step
   (docs/release-channels.md, (a)).
 - **A failed release** gets no tags and no `releases/` file, and its name is used again by the
