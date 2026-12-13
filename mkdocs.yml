@@ -50,6 +50,11 @@ theme:
 extra_css:
   - stylesheets/extra.css
 
+# hooks/releases.py: the Releases page (docs/releases.md) from releases/*.json, and the
+# "current release" line (<!-- ease:current-release --> in a page)
+hooks:
+  - hooks/releases.py
+
 markdown_extensions:
   - admonition
   - attr_list
@@ -85,6 +90,7 @@ nav:
       - Arch Linux packages: install/arch.md
       - Try it on ZynthianOS: install/zynthianos.md
       - Desktop from a checkout: install/desktop-checkout.md
+  - Releases: releases.md
   - Developers:
       - developers/index.md
       - Theme playground: developers/theme-playground.md
@@ -93,6 +99,7 @@ nav:
       - sync_ui.sh: developers/sync-ui.md
       - Tests: developers/tests.md
       - The strand model: developers/strands.md
+      - How releases work: developers/releases.md
   - uniwidgets: uniwidgets/index.md
   - About: about.md
 
