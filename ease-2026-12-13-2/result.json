@@ -1,0 +1,20 @@
+{
+ "status": "failed",
+ "date": "2026-12-13T20:54:15Z",
+ "run": "https://github.com/hjanetzek/zynthian-ease/actions/runs/49162516169",
+ "detail": {
+  "action": "failed",
+  "key": "ease-2026-12-13-2",
+  "release": "ease-2026-12-13-2",
+  "dry_run": false,
+  "missing": [
+   "nura"
+  ],
+  "failed": [
+   "arch"
+  ],
+  "runs": {
+   "arch": "https://github.com/hjanetzek/arch-builds/actions/runs/49162232977"
+  }
+ }
+}
