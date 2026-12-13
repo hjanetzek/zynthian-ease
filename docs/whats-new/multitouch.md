@@ -23,10 +23,10 @@ for what needs two fingers. On a multitouch screen nothing changes.
 
 | With several fingers | With one finger (or a mouse) |
 |---|---|
-| fine knob turns on a Grid widget: a second finger rests on the widget | hold still for half a second, then drag |
+| fine knob turns on a Grid widget: a second finger rests on the widget | not yet |
 | pinch zoom in the step sequencer | **zoom out / in** buttons in the bar (under MORE when the bar is full) |
 | hold COPY / PASTE and tap pads | tap COPY / PASTE to arm the mode, then tap pads (as before) |
-| chords on a widget's keys | <span class="todo">TODO</span> keys that latch (planned in uniwidgets) |
+| chords on a widget's keys | the widget's own HOLD key, where it has one (FM1Player does) |
 
 ## How to use it
 
