@@ -1,0 +1,10 @@
+{
+ "release": "ease-2026-12-13-2",
+ "key": "ease-2026-12-13-2.dry-49156366213",
+ "builder": "arch",
+ "status": "success",
+ "manifest_url": "https://github.com/hjanetzek/arch-builds/releases/download/ease-manifests/ease-2026-12-13-2.dry-49156366213.json",
+ "run_url": "https://github.com/hjanetzek/arch-builds/actions/runs/49156394852",
+ "dry_run": true,
+ "received": "2026-12-13T19:57:33Z"
+}
