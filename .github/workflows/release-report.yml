@@ -26,6 +26,10 @@ on:
     - cron: "23 5 * * *"
 
 permissions: { contents: read }
+# bash -eo pipefail (GitHub's default shell has no pipefail: a failed command before a pipe
+# didn't fail the step, arch-builds' dry run of 2026-12-13)
+defaults:
+  run: { shell: bash }
 
 env:
   GH_TOKEN: ${{ github.token }}

@@ -25,6 +25,10 @@ on:
 # one request at a time (the name picking sees the one before it)
 concurrency: { group: ease-release, cancel-in-progress: false }
 permissions: { contents: read }
+# bash -eo pipefail (GitHub's default shell has no pipefail: a failed command before a pipe
+# didn't fail the step, arch-builds' dry run of 2026-12-13)
+defaults:
+  run: { shell: bash }
 
 jobs:
   release:
