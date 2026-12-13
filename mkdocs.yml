@@ -21,28 +21,20 @@ theme:
   icon:
     repo: fontawesome/brands/github
   palette:
-    # Dark first: the Enterprise look (stylesheets/extra.css)
-    - media: "(prefers-color-scheme)"
-      scheme: slate
-      primary: custom
-      accent: custom
-      toggle:
-        icon: material/brightness-auto
-        name: Switch to the dark scheme
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
+    # Dark first and by default, whatever the system prefers: the Enterprise look
+    # (stylesheets/extra.css). The light scheme is a usable variant (darker accents).
+    - scheme: slate
       primary: custom
       accent: custom
       toggle:
         icon: material/brightness-4
         name: Switch to the light scheme
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
+    - scheme: default
       primary: custom
       accent: custom
       toggle:
         icon: material/brightness-7
-        name: Switch to the system's scheme
+        name: Switch to the dark scheme
   features:
     - navigation.tabs
     - navigation.sections
