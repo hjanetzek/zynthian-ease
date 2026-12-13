@@ -1,0 +1,122 @@
+{
+ "status": "dry-run",
+ "date": "2026-12-13T20:14:25Z",
+ "run": "https://github.com/hjanetzek/zynthian-ease/actions/runs/49158236420",
+ "detail": {
+  "tags": [
+   {
+    "repo": "hjanetzek/anton-ctrl",
+    "commit": "a88b354983ec780fcd1c076bc38b13f5f75a0a9a",
+    "tag": "ease-2026-12-13-2",
+    "components": [
+     "anton-ctrl"
+    ],
+    "result": "would create"
+   },
+   {
+    "repo": "hjanetzek/arch-builds",
+    "commit": "9fe8bdb06ea01d5fe028ca52652454f0864ee7f2",
+    "tag": "ease-2026-12-13-2",
+    "components": [
+     "arch"
+    ],
+    "result": "would create"
+   },
+   {
+    "repo": "hjanetzek/fm1player-zynthian",
+    "commit": "d702447f0cddeddaf377009807e16f38507202d4",
+    "tag": "ease-2026-12-13-2",
+    "components": [
+     "fm1player-lv2"
+    ],
+    "result": "would create"
+   },
+   {
+    "repo": "hjanetzek/jalv",
+    "commit": "4af575c263f0b32facce1a8909bf69707d00ba76",
+    "tag": "ease-2026-12-13-2",
+    "components": [
+     "zynthian-jalv"
+    ],
+    "result": "would create"
+   },
+   {
+    "repo": "hjanetzek/mdt-lv2",
+    "commit": "1947b02d84c94dae956fe22f6ff952da03a3a8d8",
+    "tag": "ease-2026-12-13-2-edrumsynth-lv2",
+    "components": [
+     "edrumsynth-lv2"
+    ],
+    "result": "would create"
+   },
+   {
+    "repo": "hjanetzek/mdt-lv2",
+    "commit": "c25cd617ecbf4d72d15358a3a4d4b28a2830fd9b",
+    "tag": "ease-2026-12-13-2-mdt-va-lv2",
+    "components": [
+     "mdt-va-lv2"
+    ],
+    "result": "would create"
+   },
+   {
+    "repo": "hjanetzek/nura-builds",
+    "commit": "4edf46ece64c1ce5096dbdcff3ff94e22b9dbe39",
+    "tag": "ease-2026-12-13-2",
+    "components": [
+     "nura"
+    ],
+    "result": "would create"
+   },
+   {
+    "repo": "hjanetzek/uniwidgets",
+    "commit": "8ef3fde5d420bc6960dabe53b9f28d0b7e6fc868",
+    "tag": "ease-2026-12-13-2",
+    "components": [
+     "uniwidgets"
+    ],
+    "result": "would create"
+   },
+   {
+    "repo": "hjanetzek/zyncoder",
+    "commit": "f83995040e7230a9caa169212b4adf02f98f1918",
+    "tag": "ease-2026-12-13-2",
+    "components": [
+     "zyncoder"
+    ],
+    "result": "would create"
+   },
+   {
+    "repo": "hjanetzek/zynthian-packages",
+    "commit": "e062e1ef6968f50d2391d0295f200c57de962dda",
+    "tag": "ease-2026-12-13-2",
+    "components": [
+     "zynthian-packages"
+    ],
+    "result": "would create"
+   },
+   {
+    "repo": "hjanetzek/zynthian-ui",
+    "commit": "67951c080deb30399e39a3d0ad625b43e86fd9be",
+    "tag": "ease-2026-12-13-2",
+    "components": [
+     "zynthian-ui"
+    ],
+    "result": "would create"
+   },
+   {
+    "repo": "hjanetzek/zynthian-webconf",
+    "commit": "12fe9c0a2f3638b3165693196aa5af56442005b0",
+    "tag": "ease-2026-12-13-2",
+    "components": [
+     "zynthian-webconf"
+    ],
+    "result": "would create"
+   }
+  ],
+  "notes": [
+   "arch: zynthian-webconf (aarch64): published 2610_git20261118-1, the recipe has 2610_git20261213-1 (its last build failed, or it is pending)",
+   "arch: zynthian-webconf (x86_64): published 2610_git20261118-1, the recipe has 2610_git20261213-1 (its last build failed, or it is pending)",
+   "arch: dry run: built, not published (the packages listed are the published ones): pkgs/zynthian/zynthian-webconf"
+  ]
+ }
+}
