@@ -32,8 +32,9 @@ for the docked touch keypad.
     ![The launcher (pads) in the touch DAW layout, Slate theme](../assets/screens/vm/slate-launcher.png)
 
 !!! info "About these screenshots"
-    Taken in a test VM with zynthian's demo content, at 1280x800. In them the options button
-    is still drawn as **•••**; current builds label it **OPT**. Some show the VM's mouse pointer.
+    Taken in a test VM with zynthian's demo content, at 1280x800. In the Enterprise and tk
+    ones the options button is still drawn as **•••**; current builds label it **OPT**, as the
+    Slate launcher shows. Some show the VM's mouse pointer.
 
 ## Switching it on
 
