@@ -24,7 +24,7 @@ user interface with themes and a touch layout, packages for
   the Qt UI on ZynthianOS, running it on a desktop from a checkout.
 - **[Releases](releases.md)**: <!-- ease:current-release --> What each release contains:
   components, commits, tags, package versions, images.
-- **[Developers](developers/index.md)**: the theme playground, writing themes, the QEMU VMs,
+- **[Develop](develop/index.md)**: the theme playground, writing themes, the QEMU VMs,
   `sync_ui.sh`, tests and how the fork's history is kept on top of upstream.
 - **[uniwidgets](uniwidgets/index.md)**: one widget definition for zynthian's Tk and Qt UIs.
 

@@ -4,7 +4,7 @@ A **release** is a set of component commits (zynthian-ui, zyncoder, zynthian-web
 plugins, ...) that both builders build under one name `ease-YYYY-MM-DD[-N]`:
 [nura-builds](https://github.com/hjanetzek/nura-builds) (Nura / postmarketOS packages and the QEMU
 image) and [arch-builds](https://github.com/hjanetzek/arch-builds) (Arch Linux packages). Each
-release tags its commits with its name. How it works: [How releases work](developers/releases.md).
+release tags its commits with its name. How it works: [How releases work](develop/releases.md).
 
 Between releases the package repositories keep moving: every push to zynthian-ui's `main` is
 built and published too, so a device that updates its packages gets the newest `main`, which can

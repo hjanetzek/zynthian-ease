@@ -13,7 +13,7 @@ experimental or stable.
 - **zynthian** is made by the zynthian team and community:
   [zynthian.org](https://zynthian.org), source code at
   [github.com/zynthian](https://github.com/zynthian). This fork follows upstream's development
-  branch and is rebased onto it regularly ([the strand model](developers/strands.md)).
+  branch and is rebased onto it regularly ([the strand model](develop/strands.md)).
 - This site and the fork are **not official** and not supported by the zynthian team. Please
   don't report problems with the fork to upstream as zynthian bugs; when you ask about
   something on the forum, say that you run the fork.

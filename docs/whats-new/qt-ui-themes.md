@@ -34,7 +34,7 @@ and has **themes**: the look changes, the layout and behaviour stay the same.
 
 - Pick a theme in **Admin > Theme**, or set `ZYNTHIAN_QT_THEME` (for example `slate`).
 - To try themes without zynthian running, use the
-  [theme playground](../developers/theme-playground.md).
+  [theme playground](../develop/theme-playground.md).
 - Where to get the Qt UI: [Install & try](../install/index.md).
 
 <span class="todo">TODO</span> A short list of what the Qt UI does that the Tk UI doesn't (and

@@ -91,15 +91,15 @@ nav:
       - Try it on ZynthianOS: install/zynthianos.md
       - Desktop from a checkout: install/desktop-checkout.md
   - Releases: releases.md
-  - Developers:
-      - developers/index.md
-      - Theme playground: developers/theme-playground.md
-      - Writing themes: developers/themes.md
-      - QEMU and the base VM: developers/vms.md
-      - sync_ui.sh: developers/sync-ui.md
-      - Tests: developers/tests.md
-      - The strand model: developers/strands.md
-      - How releases work: developers/releases.md
+  - Develop:
+      - develop/index.md
+      - Theme playground: develop/theme-playground.md
+      - Writing themes: develop/themes.md
+      - QEMU and the base VM: develop/vms.md
+      - sync_ui.sh: develop/sync-ui.md
+      - Tests: develop/tests.md
+      - The strand model: develop/strands.md
+      - How releases work: develop/releases.md
   - uniwidgets: uniwidgets/index.md
   - About: about.md
 

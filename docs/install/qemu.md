@@ -177,8 +177,7 @@ qemu-system-x86_64 -nodefaults -machine q35 -enable-kvm -cpu host -smp 4 -m 4G \
 
 - The zynthian UI starts in the window by itself (about a minute at the first boot, which
   grows the disk). Click and drag for touch; `Ctrl+Alt+G` releases the mouse.
-- **Login**: user `user`, password `raspberry` (the image of 2026-11-08 has
-  `147147`). The VM's name is `nura-zynthian`.
+- **Login**: user `user`, password `raspberry`. The VM's name is `nura-zynthian`.
 - **webconf**: <http://localhost:8080> (port 8080 in the VM, not 80).
 - **SSH**: `ssh -p 2222 user@localhost`.
 - **Remote control over the websocket** (CUIAs, the screen state): through webconf's bridge,
@@ -210,4 +209,4 @@ same way. More: [Nura: the newest state](nura.md#the-newest-state-zynthian-ui-te
 
 - [Nura images and packages](nura.md): the same system on devices.
 - zynthian-ui's [qemu-testing.md](https://github.com/hjanetzek/zynthian-ui/blob/main/docs/qemu-testing.md)
-  and [QEMU and the base VM](../developers/vms.md): test VMs for development.
+  and [QEMU and the base VM](../develop/vms.md): test VMs for development.
