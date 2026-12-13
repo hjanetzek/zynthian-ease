@@ -1,0 +1,302 @@
+/* The site's look, after the Qt UI's "enterprise" theme (zynthian-ui zynqt/qml/+enterprise/
+   Theme.qml): its palette tokens, pill keys with dark labels, mauve section bars, a curved frame
+   (the elbow) around the content, and its narrow face (Antonio, SIL OFL, from Google Fonts).
+   Only the theme's own colours and shapes; no franchise names, logos or artwork.
+   Dark is the main scheme; the light scheme keeps the bars and uses darker accents for contrast. */
+
+@import url("https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&display=swap");
+
+:root {
+  /* enterprise's tokens */
+  --ent-orange: #fe972c;     /* text, keyText, nodeSynth */
+  --ent-peach: #ffb366;      /* buttonOn */
+  --ent-mauve: #9a72a0;      /* elbowColor */
+  --ent-mauve-dark: #8e6790; /* separator */
+  --ent-lilac: #b08bb2;      /* helpHeading, nodeMidi */
+  --ent-lavender: #a48ae6;   /* nodeAudio */
+  --ent-violet: #7e5edb;     /* solo, widgetBar */
+  --ent-bluegray: #bbc6cb;   /* select */
+  --ent-sky: #99ccff;        /* keyYes, link */
+  --ent-amber: #e5af46;      /* warning */
+  --ent-coral: #cf6660;      /* keyBack, alert */
+  --ent-pale: #d9e0e3;       /* valueText */
+  --ent-dim: #9aa4a9;        /* textOff */
+  --ent-panel: #16151b;      /* panel */
+  --ent-key: #1f1d27;        /* keyBackground */
+  --ent-black: #000000;      /* listBackground */
+  --ent-bar: 14px;           /* elbowBar */
+  --ent-face: "Antonio", "Barlow Condensed", "Arial Narrow", sans-serif-condensed, sans-serif;
+}
+
+/* ---- palette: dark (main) ---- */
+[data-md-color-scheme="slate"] {
+  --md-hue: 260;
+  --md-default-bg-color: var(--ent-black);
+  --md-default-fg-color: rgba(217, 224, 227, 0.94);
+  --md-default-fg-color--light: rgba(217, 224, 227, 0.72);
+  --md-default-fg-color--lighter: rgba(217, 224, 227, 0.4);
+  --md-default-fg-color--lightest: rgba(217, 224, 227, 0.12);
+  --md-typeset-color: var(--ent-pale);
+  --md-typeset-a-color: var(--ent-sky);
+  --md-primary-fg-color: var(--ent-black);
+  --md-primary-fg-color--light: var(--ent-panel);
+  --md-primary-fg-color--dark: var(--ent-black);
+  --md-primary-bg-color: var(--ent-orange);
+  --md-primary-bg-color--light: var(--ent-peach);
+  --md-accent-fg-color: var(--ent-peach);
+  --md-accent-fg-color--transparent: rgba(255, 179, 102, 0.12);
+  --md-code-bg-color: var(--ent-panel);
+  --md-code-fg-color: var(--ent-pale);
+  --md-footer-bg-color: var(--ent-black);
+  --md-footer-bg-color--dark: var(--ent-panel);
+  --ent-heading: var(--ent-orange);
+  --ent-h3: var(--ent-lilac);
+  --ent-table-head: var(--ent-key);
+}
+
+/* ---- palette: light (usable variant: the bars stay, accents darkened for contrast) ---- */
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: #f6f4f7;
+  --md-typeset-color: #16151b;
+  --md-typeset-a-color: #1d5c9e;       /* sky blue darkened: 6.6:1 on the background */
+  --md-primary-fg-color: var(--ent-black);
+  --md-primary-fg-color--light: var(--ent-panel);
+  --md-primary-fg-color--dark: var(--ent-black);
+  --md-primary-bg-color: var(--ent-orange);
+  --md-primary-bg-color--light: var(--ent-peach);
+  --md-accent-fg-color: #a34f00;
+  --md-accent-fg-color--transparent: rgba(163, 79, 0, 0.1);
+  --md-code-bg-color: #ebe7ee;
+  --md-footer-bg-color: var(--ent-black);
+  --md-footer-bg-color--dark: var(--ent-panel);
+  --ent-heading: #9c4a00;              /* orange darkened: 6.4:1 */
+  --ent-h3: #6e4a72;                   /* mauve darkened */
+  --ent-table-head: #e6e0ea;
+}
+
+/* ---- type ---- */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-header__title,
+.md-tabs__link,
+.md-nav__title {
+  font-family: var(--ent-face);
+  letter-spacing: 0.03em;
+}
+.md-typeset h1 {
+  color: var(--ent-heading);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.md-typeset h2 {
+  color: var(--ent-heading);
+  font-weight: 600;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+/* the section header pill in front of h2 (the options lists' mauve bars) */
+.md-typeset h2::before {
+  content: "";
+  flex: 0 0 2.2em;
+  height: 0.85em;
+  background: var(--ent-mauve-dark);
+  border-radius: 0 0.5em 0.5em 0;
+}
+.md-typeset h3 {
+  color: var(--ent-h3);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* ---- header: black with the orange title, the elbow's horizontal arm below it ---- */
+.md-header {
+  background: var(--ent-black);
+  color: var(--ent-orange);
+  box-shadow: none;
+}
+.md-header__title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+/* the arm: a mauve bar with a rounded end cap on the left, then the status segments */
+.md-header::after {
+  content: "";
+  display: block;
+  height: 6px;
+  margin: 0 0 0 0.6rem;
+  border-radius: 6px 0 0 6px;
+  background: linear-gradient(to right,
+      var(--ent-mauve) 0, var(--ent-mauve) calc(100% - 9rem),
+      var(--ent-black) calc(100% - 9rem), var(--ent-black) calc(100% - 8.8rem),
+      var(--ent-violet) calc(100% - 8.8rem), var(--ent-violet) calc(100% - 5.6rem),
+      var(--ent-black) calc(100% - 5.6rem), var(--ent-black) calc(100% - 5.4rem),
+      var(--ent-amber) calc(100% - 5.4rem), var(--ent-amber) calc(100% - 3rem),
+      var(--ent-black) calc(100% - 3rem), var(--ent-black) calc(100% - 2.8rem),
+      var(--ent-coral) calc(100% - 2.8rem));
+}
+.md-header .md-search__input {
+  background: var(--ent-key);
+  color: var(--ent-pale);
+  border-radius: 1rem;
+}
+.md-header .md-search__input::placeholder,
+.md-header .md-search__icon {
+  color: var(--ent-dim);
+}
+
+/* ---- tabs: a row of pill keys with dark labels ---- */
+.md-tabs {
+  background: var(--ent-black);
+  color: #000;
+}
+.md-tabs__list {
+  display: flex;
+  gap: 0.3rem;
+  padding: 0.35rem 0;
+}
+.md-tabs__item {
+  height: auto;
+  padding: 0;
+}
+.md-tabs__link {
+  display: block;
+  margin: 0;
+  padding: 0.25rem 1rem;
+  border-radius: 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #000 !important;    /* black on every fill: 7:1 or better */
+  opacity: 1;
+}
+.md-tabs__item:nth-child(5n + 1) .md-tabs__link { background: var(--ent-orange); }
+.md-tabs__item:nth-child(5n + 2) .md-tabs__link { background: var(--ent-peach); }
+.md-tabs__item:nth-child(5n + 3) .md-tabs__link { background: var(--ent-lilac); }
+.md-tabs__item:nth-child(5n + 4) .md-tabs__link { background: var(--ent-lavender); }
+.md-tabs__item:nth-child(5n + 5) .md-tabs__link { background: var(--ent-coral); }
+/* the shown section: the selection pill (blue-gray with black type) and a frame */
+.md-tabs__item--active .md-tabs__link {
+  background: var(--ent-bluegray) !important;
+  outline: 2px solid var(--ent-pale);
+  outline-offset: 1px;
+}
+.md-tabs__link:hover,
+.md-tabs__link:focus-visible {
+  filter: brightness(1.12);
+}
+.md-tabs__link:focus-visible {
+  outline: 2px solid var(--ent-sky);
+  outline-offset: 2px;
+}
+
+/* ---- the elbow's vertical arm: a mauve column left of the navigation ---- */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary .md-sidebar__scrollwrap {
+    border-left: var(--ent-bar) solid var(--ent-mauve);
+    border-top-left-radius: 1.4rem;
+    padding-left: 0.2rem;
+  }
+  .md-nav__link--active,
+  .md-nav__item .md-nav__link--active {
+    color: var(--ent-heading);
+    font-weight: 600;
+  }
+  .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav__link {
+    font-family: var(--ent-face);
+    text-transform: uppercase;
+    color: var(--ent-h3);
+    font-size: 0.85rem;
+  }
+}
+.md-nav__link:hover,
+.md-nav__link:focus {
+  color: var(--md-accent-fg-color);
+}
+
+/* ---- content blocks ---- */
+.md-typeset table:not([class]) {
+  border-radius: 0.6rem;
+  overflow: hidden;
+}
+.md-typeset table:not([class]) th {
+  background: var(--ent-table-head);
+  font-family: var(--ent-face);
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.md-typeset kbd {
+  font-family: var(--ent-face);
+}
+.md-typeset img {
+  border-radius: 0.5rem;
+}
+figure figcaption,
+.md-typeset figcaption {
+  color: var(--md-default-fg-color--light);
+}
+
+/* admonitions in the theme's roles: note sky blue, tip violet, warning amber, danger coral */
+.md-typeset .admonition,
+.md-typeset details {
+  border-radius: 0.6rem;
+  border-width: 0 0 0 0.4rem;
+}
+.md-typeset .admonition.note, .md-typeset details.note,
+.md-typeset .admonition.info, .md-typeset details.info { border-color: var(--ent-sky); }
+.md-typeset .note > .admonition-title, .md-typeset .note > summary,
+.md-typeset .info > .admonition-title, .md-typeset .info > summary { background: rgba(153, 204, 255, 0.12); }
+.md-typeset .note > .admonition-title::before, .md-typeset .note > summary::before,
+.md-typeset .info > .admonition-title::before, .md-typeset .info > summary::before { background-color: var(--ent-sky); }
+
+.md-typeset .admonition.tip, .md-typeset details.tip { border-color: var(--ent-lavender); }
+.md-typeset .tip > .admonition-title, .md-typeset .tip > summary { background: rgba(164, 138, 230, 0.14); }
+.md-typeset .tip > .admonition-title::before, .md-typeset .tip > summary::before { background-color: var(--ent-lavender); }
+
+.md-typeset .admonition.warning, .md-typeset details.warning { border-color: var(--ent-amber); }
+.md-typeset .warning > .admonition-title, .md-typeset .warning > summary { background: rgba(229, 175, 70, 0.14); }
+.md-typeset .warning > .admonition-title::before, .md-typeset .warning > summary::before { background-color: var(--ent-amber); }
+
+.md-typeset .admonition.danger, .md-typeset details.danger { border-color: var(--ent-coral); }
+.md-typeset .danger > .admonition-title, .md-typeset .danger > summary { background: rgba(207, 102, 96, 0.14); }
+.md-typeset .danger > .admonition-title::before, .md-typeset .danger > summary::before { background-color: var(--ent-coral); }
+
+.md-typeset .admonition-title,
+.md-typeset summary {
+  font-family: var(--ent-face);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* status chips: <span class="status experimental">experimental</span> */
+.md-typeset .status {
+  display: inline-block;
+  padding: 0 0.7em;
+  border-radius: 1em;
+  color: #000;
+  font-family: var(--ent-face);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.md-typeset .status.experimental { background: var(--ent-amber); }
+.md-typeset .status.stable { background: var(--ent-sky); }
+.md-typeset .status.planned { background: var(--ent-bluegray); }
+
+/* TODO markers in placeholder pages */
+.md-typeset .todo {
+  color: #000;
+  background: var(--ent-coral);
+  border-radius: 0.3em;
+  padding: 0 0.4em;
+  font-weight: 600;
+}
+
+/* ---- footer: a closing bar ---- */
+.md-footer-meta {
+  border-top: 6px solid var(--ent-mauve);
+}
