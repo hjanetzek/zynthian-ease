@@ -20,15 +20,15 @@ and has **themes**: the look changes, the layout and behaviour stay the same.
 
 === "tk"
 
-    ![Mixer, tk theme](../assets/screens/tk-mixer-daw.png)
+    ![eDrumSynth's widget on the Duet, tk theme](../assets/screens/duet/tk-edrumsynth.webp)
 
 === "Slate"
 
-    ![Mixer, Slate theme](../assets/screens/slate-mixer-daw.png)
+    ![eDrumSynth's widget on the Duet, Slate theme (its MOD page)](../assets/screens/duet/slate-edrumsynth.webp)
 
 === "Enterprise"
 
-    ![Mixer, Enterprise theme](../assets/screens/enterprise-mixer-daw.png)
+    ![eDrumSynth's widget on the Duet, Enterprise theme, with the panel keys at the left](../assets/screens/duet/enterprise-edrumsynth.webp)
 
 ## How to use it
 
