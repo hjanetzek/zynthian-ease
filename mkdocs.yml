@@ -1,0 +1,113 @@
+site_name: zynthian-ease
+site_description: >-
+  An unofficial port of zynthian: a Qt Quick UI with themes and a touch DAW layout,
+  Nura (postmarketOS) and Arch Linux packages, developer tools and uniwidgets.
+site_url: https://hjanetzek.github.io/zynthian-ease/
+repo_url: https://github.com/hjanetzek/zynthian-ease
+repo_name: hjanetzek/zynthian-ease
+edit_uri: edit/main/docs/
+copyright: >-
+  An unofficial port building on <a href="https://zynthian.org">zynthian</a>.
+  zynthian is a project of the zynthian team; this site is not affiliated with it.
+
+theme:
+  name: material
+  language: en
+  # Body and code fonts from Google Fonts (Material loads them); the headings' and bars'
+  # face (Antonio) is loaded in stylesheets/extra.css. Both have system fallbacks.
+  font:
+    text: Barlow
+    code: JetBrains Mono
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    # Dark first: the Enterprise look (stylesheets/extra.css)
+    - media: "(prefers-color-scheme)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to the dark scheme
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to the light scheme
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to the system's scheme
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+    - toc.follow
+
+extra_css:
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Home: index.md
+  - What's new:
+      - whats-new/index.md
+      - Qt UI and themes: whats-new/qt-ui-themes.md
+      - Touch DAW layout: whats-new/touch-daw-layout.md
+      - Chain pane and control pane: whats-new/chain-pane.md
+      - Grid layout and modulation: whats-new/grid-layout.md
+      - Lua Sources: whats-new/lua-sources.md
+      - Pads and step sequencer by touch: whats-new/pads-by-touch.md
+      - Screen scaling and finger size: whats-new/scaling.md
+  - Install & try:
+      - install/index.md
+      - Nura images and packages: install/nura.md
+      - Arch Linux packages: install/arch.md
+      - Try it on ZynthianOS: install/zynthianos.md
+      - Desktop from a checkout: install/desktop-checkout.md
+  - Developers:
+      - developers/index.md
+      - Theme playground: developers/theme-playground.md
+      - Writing themes: developers/themes.md
+      - QEMU and the base VM: developers/vms.md
+      - sync_ui.sh: developers/sync-ui.md
+      - Tests: developers/tests.md
+      - The strand model: developers/strands.md
+  - uniwidgets: uniwidgets/index.md
+  - About: about.md
+
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+  links:
+    not_found: warn
+    anchors: warn
+    absolute_links: info
+    unrecognized_links: warn
