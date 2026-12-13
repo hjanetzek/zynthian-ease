@@ -81,6 +81,7 @@ nav:
   - Install & try:
       - install/index.md
       - Nura images and packages: install/nura.md
+      - QEMU on Linux: install/qemu.md
       - Arch Linux packages: install/arch.md
       - Try it on ZynthianOS: install/zynthianos.md
       - Desktop from a checkout: install/desktop-checkout.md

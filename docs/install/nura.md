@@ -15,7 +15,7 @@ holds the newest images, replaced by each build, for example:
 | Image | Device |
 |---|---|
 | `zynthian-google-kukui.img.zst` | Lenovo IdeaPad Duet (aarch64) |
-| `zynthian-qemu-amd64.img.zst` | a QEMU VM on an x86-64 PC |
+| `zynthian-qemu-amd64.img.zst` | a QEMU VM on an x86-64 PC ([QEMU on Linux](qemu.md)) |
 
 Write an image to a card or disk (replace `/dev/sdX`, everything on it is lost):
 
