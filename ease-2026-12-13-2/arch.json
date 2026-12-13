@@ -2,9 +2,9 @@
  "release": "ease-2026-12-13-2",
  "key": "ease-2026-12-13-2",
  "builder": "arch",
- "status": "failure",
- "manifest_url": "",
- "run_url": "https://github.com/hjanetzek/arch-builds/actions/runs/49162232977",
+ "status": "success",
+ "manifest_url": "https://github.com/hjanetzek/arch-builds/releases/download/ease-manifests/ease-2026-12-13-2.json",
+ "run_url": "https://github.com/hjanetzek/arch-builds/actions/runs/49164197729",
  "dry_run": false,
- "received": "2026-12-13T20:54:03Z"
+ "received": "2026-12-13T21:25:51Z"
 }
