@@ -1,0 +1,98 @@
+# Cut a zynthian-ease release from releases/release.yml (releases/README.md):
+# 1. resolve every component's ref to a commit (git ls-remote), once, for all builders
+# 2. pick the name: the spec's, or ease-<UTC date>[-N] past the taken ones (releases/*.json, the
+#    real requests in flight, nura-builds' ease-* tags of the old release path); the key is the
+#    name, a dry run's <name>.dry-<run id>
+# 3. record the request on the branch release-state (<key>/request.json)
+# 4. repository_dispatch `ease-release` to each builder (secret EASE_DISPATCH_TOKEN)
+# The builders report back with `ease-built`; release-report.yml records the reports and, when
+# all builders succeeded, merges their manifests into releases/<release>.json and sets the tags.
+#
+# A push to main that changes the spec is a real release. By hand (Actions > release > Run
+# workflow) it is a dry run unless dry_run is unchecked: the builders build without publishing,
+# the tags are only listed, nothing is committed to main.
+name: release
+run-name: "release${{ github.event_name == 'push' && '' || (inputs.dry_run && ' (dry run)' || ' (by hand)') }}"
+
+on:
+  push:
+    branches: [main]
+    paths: [releases/release.yml]
+  workflow_dispatch:
+    inputs:
+      dry_run: { description: "dry run: build, publish nothing, tag nothing", type: boolean, default: true }
+
+# one request at a time (the name picking sees the one before it)
+concurrency: { group: ease-release, cancel-in-progress: false }
+permissions: { contents: read }
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # contents: write: the branch release-state
+    permissions: { contents: write }
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+      RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      STATE: ${{ github.workspace }}/../release-state
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "3.12" }
+      - run: pip install pyyaml==6.0.4
+
+      - name: Dispatch token
+        env:
+          EASE_DISPATCH_TOKEN: ${{ secrets.EASE_DISPATCH_TOKEN }}
+        run: |
+          [ -n "$EASE_DISPATCH_TOKEN" ] ||
+            { echo "::error::no secret EASE_DISPATCH_TOKEN (releases/README.md): the builders can't be started"; exit 1; }
+
+      - name: Resolve
+        run: |
+          python3 tools/ease-release.py resolve releases/release.yml -o resolved.json
+          {
+            echo "### Components"
+            jq -r '.components | to_entries[] | "- \(.key): \(.value.repo) \(.value.ref) → \(.value.commit[0:12])"' resolved.json
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Request
+        id: req
+        run: |
+          tools/release-state.sh checkout "$STATE"
+          base=ease-$(date -u +%Y-%m-%d)
+          # names nura-builds' zynthian-release.yml tagged before releases moved here
+          mapfile -t taken < <(gh api "repos/hjanetzek/nura-builds/git/matching-refs/tags/$base" \
+            --jq '.[].ref | sub("refs/tags/"; "")')
+          args=(--releases-dir releases --state-dir "$STATE" --run "$RUN" -o request.json --taken "${taken[@]}")
+          [ "$DRY" != true ] || args+=(--dry-run)
+          key=$(python3 tools/ease-release.py request resolved.json "${args[@]}")
+          # a failed release's key is used again: its old reports go
+          rm -rf "${STATE:?}/$key"
+          mkdir -p "$STATE/$key"
+          cp request.json "$STATE/$key/request.json"
+          tools/release-state.sh push "$STATE" "$key: requested ($RUN)"
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+          echo "### $key$([ "$DRY" != true ] || echo ' (dry run)')" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Dispatch to the builders
+        env:
+          EASE_DISPATCH_TOKEN: ${{ secrets.EASE_DISPATCH_TOKEN }}
+          KEY: ${{ steps.req.outputs.key }}
+        run: |
+          for b in $(jq -r '.builders | keys[]' request.json); do
+            repo=$(jq -r --arg b "$b" '.builders[$b].repo' request.json)
+            python3 tools/ease-release.py payload request.json --builder "$b" --report-to "$GITHUB_REPOSITORY" > "payload-$b.json"
+            if GH_TOKEN=$EASE_DISPATCH_TOKEN gh api -X POST "repos/$repo/dispatches" --input "payload-$b.json"; then
+              echo "- $b: dispatched to $repo (its ease-release.yml: https://github.com/$repo/actions/workflows/ease-release.yml)" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "::error::$b: the dispatch to $repo failed (EASE_DISPATCH_TOKEN's access?)"
+              python3 tools/ease-release.py result "$STATE/$KEY" --status failed --run "$RUN" \
+                --detail "$(jq -nc --arg b "$b" '{reason: "dispatch failed", builder: $b}')"
+              tools/release-state.sh push "$STATE" "$KEY: failed (dispatch to $b)"
+              exit 1
+            fi
+          done
+          echo "The builders report back to release-report.yml." >> "$GITHUB_STEP_SUMMARY"

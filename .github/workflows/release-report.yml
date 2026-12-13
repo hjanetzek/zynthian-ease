@@ -1,0 +1,193 @@
+# The builders' reports of a zynthian-ease release (releases/README.md): repository_dispatch
+# `ease-built` from nura-builds' and arch-builds' ease-release.yml, {release, key, builder,
+# status, manifest_url, run_url, dry_run}.
+#
+# - record: the report checked against the request and written to the branch release-state as
+#   <key>/<builder>.json (each report its own file: two at once are rebased without conflicts)
+# - finish (one per key at a time, concurrency group ease-report-<key>; a pending one that a
+#   newer one replaces loses nothing, the newer one reads the whole state): waits until every
+#   builder reported; any failure: result failed, no tags, no releases file, a red run. All
+#   green: the manifests are downloaded, checked (each component at the requested commit) and
+#   merged; a real release then gets its tags (secret EASE_TAG_TOKEN; existing tags are never
+#   moved) and releases/<release>.json on main; a dry run only lists the tags it would set.
+# - by hand (key): the finish step again, e.g. after adding EASE_TAG_TOKEN or after a builder's
+#   rerun reported
+# - daily: requests still waiting after 30 hours are marked stale (a red run)
+name: release-report
+run-name: "release-report ${{ github.event.client_payload.key || inputs.key || 'stale check' }} ${{ github.event.client_payload.builder || '' }} ${{ github.event.client_payload.status || '' }}"
+
+on:
+  repository_dispatch:
+    types: [ease-built]
+  workflow_dispatch:
+    inputs:
+      key: { description: "release key (ease-YYYY-MM-DD[-N][.dry-<run>]): finish it again", required: true }
+  schedule:
+    - cron: "23 5 * * *"
+
+permissions: { contents: read }
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+  STATE: ${{ github.workspace }}/../release-state
+
+jobs:
+  record:
+    if: github.event_name == 'repository_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: write }
+    outputs:
+      key: ${{ steps.rec.outputs.key }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Record the report
+        id: rec
+        env:
+          PAYLOAD: ${{ toJSON(github.event.client_payload) }}
+        run: |
+          printf '%s' "$PAYLOAD" > report.json
+          tools/release-state.sh checkout "$STATE"
+          key=$(python3 tools/ease-release.py report report.json --state "$STATE")
+          b=$(jq -r .builder report.json)
+          tools/release-state.sh push "$STATE" "$key: $b $(jq -r .status report.json) ($(jq -r .run_url report.json))"
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+          jq -r '"### \(.key): \(.builder) \(.status)\n- run: \(.run_url)\n- manifest: \(.manifest_url)"' report.json >> "$GITHUB_STEP_SUMMARY"
+
+  finish:
+    needs: record
+    if: ${{ !cancelled() && (needs.record.result == 'success' || (github.event_name == 'workflow_dispatch' && needs.record.result == 'skipped')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency: { group: "ease-report-${{ needs.record.outputs.key || inputs.key }}", cancel-in-progress: false }
+    # contents: write: release-state and releases/<release>.json on main
+    permissions: { contents: write }
+    env:
+      KEY: ${{ needs.record.outputs.key || inputs.key }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Evaluate
+        id: eval
+        run: |
+          [[ $KEY =~ ^ease-[0-9]{4}-[0-9]{2}-[0-9]{2}(-[0-9]+)?(\.dry-[0-9]+)?$ ]] || { echo "::error::key '$KEY'"; exit 1; }
+          tools/release-state.sh checkout "$STATE"
+          [ -f "$STATE/$KEY/request.json" ] || { echo "::error::no request $KEY in release-state"; exit 1; }
+          python3 tools/ease-release.py evaluate "$STATE/$KEY" > eval.json
+          cat eval.json
+          action=$(jq -r .action eval.json)
+          echo "action=$action" >> "$GITHUB_OUTPUT"
+          case $action in
+            wait) echo "### $KEY: waiting for $(jq -r '.missing | join(", ")' eval.json)" >> "$GITHUB_STEP_SUMMARY" ;;
+            done) echo "### $KEY: finished already ($(jq -r .status eval.json))" >> "$GITHUB_STEP_SUMMARY" ;;
+          esac
+
+      - name: Failed
+        if: steps.eval.outputs.action == 'failed'
+        run: |
+          python3 tools/ease-release.py result "$STATE/$KEY" --status failed --run "$RUN" --detail "$(cat eval.json)"
+          tools/release-state.sh push "$STATE" "$KEY: failed ($(jq -r '.failed | join(", ")' eval.json))"
+          {
+            echo "### $KEY failed: no tags, no releases file"
+            jq -r '.failed[] as $b | "- \($b): \(.runs[$b])"' eval.json
+            echo
+            echo "Fix and rerun the builder (its report lands here again), or cut a new release."
+            echo "A real release's packages that a builder published stay published."
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::error::$KEY: $(jq -r '.failed | join(", ")' eval.json) failed"
+          exit 1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: steps.eval.outputs.action == 'finish'
+        with: { python-version: "3.12" }
+
+      - name: Merge the manifests
+        if: steps.eval.outputs.action == 'finish'
+        id: merge
+        run: |
+          release=$(jq -r .release eval.json)
+          echo "release=$release" >> "$GITHUB_OUTPUT"
+          echo "dry=$(jq -r .dry_run eval.json)" >> "$GITHUB_OUTPUT"
+          if ! python3 tools/ease-release.py merge "$STATE/$KEY" --finished-by "$RUN" -o merged.json; then
+            python3 tools/ease-release.py result "$STATE/$KEY" --status failed --run "$RUN" \
+              --detail '{"reason": "the manifests don'"'"'t match the request (see the run)"}'
+            tools/release-state.sh push "$STATE" "$KEY: failed (manifests)"
+            echo "### $KEY failed: the builders' manifests don't match the request" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          {
+            echo "### $release$([ "$(jq -r .dry_run eval.json)" = false ] || echo ' (dry run)')"
+            jq -r '.builders | to_entries[] | "- \(.key): \(.value.repo) \(.value.commit[0:12]), \(.value.run), \(.value.manifest_url)"' merged.json
+            jq -r '.images[] | "- image \(.name) (\(.builder), \(.size) bytes)"' merged.json
+            jq -r '.notes[] | "- note: \(.)"' merged.json
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Tags (dry run, listed only)
+        if: steps.eval.outputs.action == 'finish' && steps.merge.outputs.dry == 'true'
+        run: |
+          {
+            echo "#### Tags it would set"
+            python3 tools/ease-release.py tag merged.json --dry-run --token-env GH_TOKEN | sed 's/^/- /'
+          } >> "$GITHUB_STEP_SUMMARY"
+          python3 tools/ease-release.py result "$STATE/$KEY" --status dry-run --run "$RUN" \
+            --detail "$(jq -c '{tags, notes}' merged.json)"
+          tools/release-state.sh push "$STATE" "$KEY: dry run done"
+
+      # The secret EASE_TAG_TOKEN: fine-grained, Contents read/write on the tagged repositories
+      # (TAGGED in tools/ease-release.py) and the builders' (nura-builds, arch-builds). Without it
+      # nothing happens and the run is red: add it and run this workflow by hand with the key.
+      - name: Tags
+        if: steps.eval.outputs.action == 'finish' && steps.merge.outputs.dry == 'false'
+        env:
+          EASE_TAG_TOKEN: ${{ secrets.EASE_TAG_TOKEN }}
+        run: |
+          [ -n "$EASE_TAG_TOKEN" ] || { echo "::error::no secret EASE_TAG_TOKEN: no tags, no release file; add it and run release-report by hand with key $KEY"; exit 1; }
+          {
+            echo "#### Tags"
+            python3 tools/ease-release.py tag merged.json --token-env EASE_TAG_TOKEN | sed 's/^/- /'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: releases/<release>.json
+        if: steps.eval.outputs.action == 'finish' && steps.merge.outputs.dry == 'false'
+        env:
+          RELEASE: ${{ steps.merge.outputs.release }}
+        run: |
+          git config user.name "zynthian-ease release"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            cp merged.json "releases/$RELEASE.json"
+            git add "releases/$RELEASE.json"
+            git diff --cached --quiet && { echo "releases/$RELEASE.json: unchanged"; break; }
+            git commit -qm "releases/$RELEASE.json: the release (builders: $(jq -r '.builders | keys | join(", ")' merged.json))" \
+              -m "$RUN"
+            git push -q origin HEAD:main && break
+            [ "$i" != 6 ] || { echo "::error::can't push releases/$RELEASE.json"; exit 1; }
+            sleep $((i * 5))
+          done
+          python3 tools/ease-release.py result "$STATE/$KEY" --status released --run "$RUN" \
+            --detail "$(jq -c '{tags: [.tags[] | {repo, tag, result}]}' merged.json)"
+          tools/release-state.sh push "$STATE" "$KEY: released"
+          echo "$RELEASE: ${{ github.server_url }}/${{ github.repository }}/blob/main/releases/$RELEASE.json" >> "$GITHUB_STEP_SUMMARY"
+
+  stale:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Requests without all reports after 30 hours
+        run: |
+          tools/release-state.sh checkout "$STATE"
+          mapfile -t keys < <(python3 tools/ease-release.py stale "$STATE" --hours 30)
+          [ "${#keys[@]}" -gt 0 ] || { echo "nothing stale"; exit 0; }
+          for k in "${keys[@]}"; do
+            python3 tools/ease-release.py evaluate "$STATE/$k" > eval.json
+            python3 tools/ease-release.py result "$STATE/$k" --status stale --run "$RUN" --detail "$(cat eval.json)"
+            echo "::error::$k: no report from $(jq -r '.missing | join(", ")' eval.json) after 30 hours: marked stale"
+            echo "- $k: no report from $(jq -r '.missing | join(", ")' eval.json)" >> "$GITHUB_STEP_SUMMARY"
+          done
+          tools/release-state.sh push "$STATE" "stale: ${keys[*]}"
+          exit 1
