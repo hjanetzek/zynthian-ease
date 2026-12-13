@@ -11,7 +11,7 @@ user interface with themes and a touch layout, packages for
     and is not affiliated with or supported by them. For the official system, its kits and
     images, go to [zynthian.org](https://zynthian.org). More: [About](about.md).
 
-![The Qt UI on a Lenovo Duet tablet, Enterprise theme: a synth plugin's own widget (FM1Player) with the panel keys at the left](assets/screens/duet/enterprise-fm1player.webp)
+![The Qt UI on a Lenovo Duet tablet, Enterprise theme: four fingers hold a chord on FM1Player's own widget (multitouch), the panel keys at the left](assets/screens/duet/enterprise-fm1player.webp)
 
 ## Where to start
 
