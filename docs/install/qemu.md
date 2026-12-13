@@ -17,8 +17,8 @@ them). Windows, macOS and ARM hosts come later.
     with that build), the password `raspberry` (the image available until then has `147147`),
     sound through virtio-sound in the guest, and the window without OpenGL (`-n`). Way 1 is what
     the developers use every day on Arch Linux (with the image of 2026-11-08); Way 2's command line
-    mirrors it but was not run as written here, and the Debian/Ubuntu package lists were not tried
-    on those systems.
+    mirrors it but was not run as written here, and the Debian/Ubuntu package lists were checked on
+    the package sites, not installed on those systems.
 
 ## What you need
 
@@ -47,9 +47,17 @@ them). Windows, macOS and ARM hosts come later.
     sudo apt install qemu-system-x86 qemu-system-gui qemu-system-modules-opengl qemu-utils ovmf zstd git curl
     ```
 
-    The firmware is then `/usr/share/ovmf/OVMF.fd`. Sound through virtio-sound needs QEMU 8.2 or
-    newer (Debian 13, Ubuntu 24.04); Debian 12 has QEMU 7.2: use `-A hda` below.
-    *Unverified on Debian/Ubuntu.*
+    For **Debian 13 (trixie)** and **Ubuntu 24.04 / 26.04**. The package contents were checked on
+    packages.debian.org and packages.ubuntu.com: the GTK window and the PulseAudio and PipeWire
+    sound outputs are in `qemu-system-gui`, the OpenGL (virgl) parts in
+    `qemu-system-modules-opengl`. The firmware is then `/usr/share/ovmf/OVMF.fd` (Debian 13,
+    Ubuntu 24.04; in Ubuntu 26.04's `ovmf` package it wasn't found, *unverified* where it is).
+    Trixie has QEMU 10.0, Ubuntu 24.04 QEMU 8.2: both have virtio-sound and PipeWire output.
+
+    Debian 12 (bookworm) has QEMU 7.2 and no `qemu-system-modules-opengl` (leave it out: the
+    OpenGL parts are in `qemu-system-gui` and `qemu-system-common` there); it lacks virtio-sound
+    (use `-A hda` below) and the PipeWire output (`run_qemu.sh` then uses the PulseAudio one,
+    which `pipewire-pulse` serves on a PipeWire desktop).
 
 === "Arch Linux"
 
