@@ -14,6 +14,7 @@ have rough edges.
 | [Lua Sources](lua-sources.md) | <span class="status experimental">experimental</span> | Lua MIDI scripts (sequencers, LFOs) as a MIDI tool in a chain |
 | [Pads and step sequencer by touch](pads-by-touch.md) | <span class="status experimental">experimental</span> | copy / paste pads, the pad's sheet, the sequencer's edit actions |
 | [Screen scaling and finger size](scaling.md) | <span class="status experimental">experimental</span> | make everything larger or smaller; touch targets in millimetres |
+| [Multitouch](multitouch.md) | <span class="status experimental">experimental</span> | chords and two-handed play on a multitouch screen; single-touch ways for the rest |
 
 === "Enterprise"
 

@@ -15,7 +15,9 @@
 - **Admin > Screen > Screen Scaling**: 50 % to 200 %, saved.
 - To try a size for a while: **Ctrl +**, **Ctrl −** and **Ctrl 0** (back to the saved value);
   these aren't saved.
-- **Admin > Screen > Touch Size**: 70 % to 200 % of the default finger size.
+- **Admin > Screen > Touch Size**: 70 % to 200 % of the default finger size. Its partner,
+  **Admin > Screen > Multitouch**, says whether the screen takes several fingers at once
+  ([multitouch](multitouch.md)).
 - In the [touch DAW layout](touch-daw-layout.md) the bar keeps the important buttons when it
   gets too narrow ([When the bar gets narrow](touch-daw-layout.md#when-the-bar-gets-narrow)).
 

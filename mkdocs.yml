@@ -77,6 +77,7 @@ nav:
       - Lua Sources: whats-new/lua-sources.md
       - Pads and step sequencer by touch: whats-new/pads-by-touch.md
       - Screen scaling and finger size: whats-new/scaling.md
+      - Multitouch: whats-new/multitouch.md
   - Install & try:
       - install/index.md
       - Nura images and packages: install/nura.md

@@ -18,7 +18,8 @@ user interface with themes and a touch layout, packages for
 <div class="grid cards" markdown>
 
 - **[What's new](whats-new/index.md)**: a tour of the features: the Qt UI and its themes, the
-  touch DAW layout, the chain pane, the Grid layout, Lua Sources, pads by touch, screen scaling.
+  touch DAW layout, the chain pane, the Grid layout, Lua Sources, pads by touch, screen scaling,
+  [multitouch](whats-new/multitouch.md).
 - **[Install & try](install/index.md)**: Nura images and packages, Arch Linux packages, trying
   the Qt UI on ZynthianOS, running it on a desktop from a checkout.
 - **[Developers](developers/index.md)**: the theme playground, writing themes, the QEMU VMs,
