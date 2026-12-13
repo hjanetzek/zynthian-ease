@@ -1,19 +1,69 @@
 {
- "status": "failed",
- "date": "2026-12-13T21:06:29Z",
- "run": "https://github.com/hjanetzek/zynthian-ease/actions/runs/49163834468",
+ "status": "released",
+ "date": "2026-12-13T21:26:16Z",
+ "run": "https://github.com/hjanetzek/zynthian-ease/actions/runs/49165947312",
  "detail": {
-  "action": "failed",
-  "key": "ease-2026-12-13-2",
-  "release": "ease-2026-12-13-2",
-  "dry_run": false,
-  "missing": [],
-  "failed": [
-   "arch"
-  ],
-  "runs": {
-   "arch": "https://github.com/hjanetzek/arch-builds/actions/runs/49162232977",
-   "nura": "https://github.com/hjanetzek/nura-builds/actions/runs/49162233791"
-  }
+  "tags": [
+   {
+    "repo": "hjanetzek/anton-ctrl",
+    "tag": "ease-2026-12-13-2",
+    "result": "created"
+   },
+   {
+    "repo": "hjanetzek/arch-builds",
+    "tag": "ease-2026-12-13-2",
+    "result": "created"
+   },
+   {
+    "repo": "hjanetzek/fm1player-zynthian",
+    "tag": "ease-2026-12-13-2",
+    "result": "created"
+   },
+   {
+    "repo": "hjanetzek/jalv",
+    "tag": "ease-2026-12-13-2",
+    "result": "created"
+   },
+   {
+    "repo": "hjanetzek/mdt-lv2",
+    "tag": "ease-2026-12-13-2-edrumsynth-lv2",
+    "result": "created"
+   },
+   {
+    "repo": "hjanetzek/mdt-lv2",
+    "tag": "ease-2026-12-13-2-mdt-va-lv2",
+    "result": "created"
+   },
+   {
+    "repo": "hjanetzek/nura-builds",
+    "tag": "ease-2026-12-13-2",
+    "result": "created"
+   },
+   {
+    "repo": "hjanetzek/uniwidgets",
+    "tag": "ease-2026-12-13-2",
+    "result": "created"
+   },
+   {
+    "repo": "hjanetzek/zyncoder",
+    "tag": "ease-2026-12-13-2",
+    "result": "created"
+   },
+   {
+    "repo": "hjanetzek/zynthian-packages",
+    "tag": "ease-2026-12-13-2",
+    "result": "created"
+   },
+   {
+    "repo": "hjanetzek/zynthian-ui",
+    "tag": "ease-2026-12-13-2",
+    "result": "created"
+   },
+   {
+    "repo": "hjanetzek/zynthian-webconf",
+    "tag": "ease-2026-12-13-2",
+    "result": "created"
+   }
+  ]
  }
 }
