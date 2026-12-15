@@ -95,7 +95,7 @@ cd zynthian-ui
 tools/run_qemu.sh -R 1280x800
 ```
 
-The first start downloads about 1.7 GB (`zynthian-arch-amd64.qcow2`) into `~/.cache/arch-builds`
+The first start downloads about 1.8 GB (`zynthian-arch-amd64.qcow2`) into `~/.cache/arch-builds`
 and copies it to `disk.qcow2` there, the VM's disk; the download stays as it is. Later starts
 boot the same disk, with your changes. The terminal shows the VM's serial console and the ports:
 
@@ -104,13 +104,9 @@ ssh:     ssh -p 2222 user@localhost ...
 webconf: http://localhost:8080 ...
 ```
 
-In the window the zynthian screen starts at 640x480, whatever `-R` says (*a known gap*): set the
-size once in the VM, in `/etc/default/zynthian`, and restart the session:
-
-```sh
-echo ZYNTHIAN_OUTPUT_MODE=1280x800 | sudo tee -a /etc/default/zynthian
-sudo systemctl restart greetd
-```
+The zynthian screen takes the `-R` size. To fix a size inside the VM instead, set
+`ZYNTHIAN_OUTPUT_MODE=WxH` in `/etc/default/zynthian` and restart the session
+(`sudo systemctl restart greetd`).
 
 Useful options (`tools/run_qemu.sh -h` lists all):
 
