@@ -3,26 +3,26 @@
 <span class="status experimental">experimental</span>
 
 Try zynthian with the Qt UI on a Linux PC without any music hardware: a virtual machine runs
-the same Nura system as the devices (see [Nura images and packages](nura.md)), with the kiosk
-session, PipeWire, the packaged engines and LV2 plugins and webconf. The zynthian screen opens
-in a window on your desktop; mouse and keyboard work as touch and keys, sound goes to your
-desktop's audio.
+zynthian on Arch Linux with the packages of the [Arch Linux repository](arch.md): the kiosk
+session (zynthian full-screen), PipeWire, the engines and LV2 plugins of zynthian's default
+engines and factory snapshots, and webconf. The zynthian screen opens in a window on your
+desktop; mouse and keyboard work as touch and keys, sound goes to your desktop's audio.
 
-The image is nura-builds' newest build (release `zynthian-latest`): the one of the current
-[release](../releases.md) or, after later pushes to zynthian-ui's `main`, a newer one. <!-- ease:current-release -->
-The Releases page lists its image's sha256.
+The image is `zynthian-arch-amd64.qcow2` from arch-builds' release `zynthian-latest`, rebuilt
+weekly and after each zynthian-ui release from the repository's packages at that moment.
+<!-- ease:current-release -->
+The Nura image for QEMU (the system of the devices) is still built: see
+[Nura images and packages](nura.md) and [The Nura image](#the-nura-image) below.
 
 This page covers **x86-64 hosts with Debian 13, Ubuntu 26.04 or Arch Linux** (and distributions based on
 them). Windows, macOS and ARM hosts come later.
 
 !!! note "What was tested"
-    The automatically built images of 2026-12-13 were booted on an Arch Linux host (QEMU 11.1),
-    both ways: with `run_qemu.sh` (the `.img.zst` and the qcow2) and with Way 2's plain command
-    line as written here (the qcow2 and its overlay). Checked: login with `raspberry` and SSH,
-    the Qt UI in the window, webconf and its websocket bridge, sound through virtio-sound and
-    PipeWire, OpenGL through virgl, and the window without OpenGL (the Qt UI renders with Mesa's
-    llvmpipe in the guest). Still *unverified*: the Debian/Ubuntu package lists (checked on the
-    package sites, not installed on those systems).
+    The image of 2026-12-15 on an Arch Linux host (QEMU 11.1) with `run_qemu.sh`: download and
+    sha256 check, the boot, SSH and webconf with `raspberry`, webconf's websocket bridge, the Qt UI
+    (headless and in the window). Way 2's command line comes from the image's own documentation and
+    was tested by its build there. Still *unverified*: the Debian/Ubuntu package lists (checked on
+    the package sites, not installed on those systems).
 
 ## What you need
 
@@ -39,16 +39,16 @@ them). Windows, macOS and ARM hosts come later.
 
 - A graphics driver with OpenGL (Mesa: Intel, AMD, nouveau). The VM draws through your GPU
   (virgl); without it, see [Limits](#limits).
-- 4 GB of memory for the VM and about 10 GB of disk space.
-- **QEMU** with its GTK window and OpenGL modules, **OVMF** (UEFI firmware: the image boots with
-  UEFI only), **zstd**, and git and curl for the script.
+- 4 GB of memory for the VM and about 6 GB of disk space.
+- **QEMU** 5.1 or newer with its GTK window and OpenGL modules, **OVMF** (UEFI firmware: the
+  image boots with UEFI only), and git and curl for the script.
 
 ### Packages
 
 === "Debian 13"
 
     ```sh
-    sudo apt install qemu-system-x86 qemu-system-gui qemu-system-modules-opengl qemu-utils ovmf zstd git curl
+    sudo apt install qemu-system-x86 qemu-system-gui qemu-system-modules-opengl qemu-utils ovmf git curl
     ```
 
     Debian 13 (trixie) has QEMU 10.0. The firmware is then `/usr/share/ovmf/OVMF.fd`.
@@ -56,7 +56,7 @@ them). Windows, macOS and ARM hosts come later.
 === "Ubuntu 26.04"
 
     ```sh
-    sudo apt install qemu-system-x86 qemu-system-gui qemu-system-modules-opengl qemu-utils ovmf-generic zstd git curl
+    sudo apt install qemu-system-x86 qemu-system-gui qemu-system-modules-opengl qemu-utils ovmf-generic git curl
     ```
 
     Ubuntu 26.04 LTS has QEMU 10.2. The firmware is in `ovmf-generic` there (the `ovmf` package
@@ -65,7 +65,7 @@ them). Windows, macOS and ARM hosts come later.
 === "Arch Linux"
 
     ```sh
-    sudo pacman -S qemu-desktop edk2-ovmf zstd git curl
+    sudo pacman -S qemu-desktop edk2-ovmf git curl
     ```
 
     `qemu-desktop` brings the GTK window, the OpenGL display modules, PipeWire audio and
@@ -85,9 +85,9 @@ on those systems): the GTK window and the PipeWire and PulseAudio sound outputs 
 
 ## Way 1: with `run_qemu.sh`
 
-zynthian-ui's `tools/run_qemu.sh` downloads the newest image, unpacks it once and starts it with
-the right settings; it checks your QEMU's modules, OpenGL and KVM first and names what is
-missing.
+zynthian-ui's `tools/run_qemu.sh` downloads the newest image, checks its sha256 and starts it
+with the right settings; it checks your QEMU's modules, OVMF, OpenGL and KVM first and names what
+is missing.
 
 ```sh
 git clone --depth 1 -b main https://github.com/hjanetzek/zynthian-ui
@@ -95,14 +95,21 @@ cd zynthian-ui
 tools/run_qemu.sh -R 1280x800
 ```
 
-The first start downloads about 1.5 GB (`zynthian-qemu-amd64.img.zst`) into
-`~/.cache/nura-builds` and unpacks it to an 8 GB disk there (sparse: it takes less). Later
-starts boot the same disk, with your changes. The terminal shows the VM's serial console and the
-ports:
+The first start downloads about 1.7 GB (`zynthian-arch-amd64.qcow2`) into `~/.cache/arch-builds`
+and copies it to `disk.qcow2` there, the VM's disk; the download stays as it is. Later starts
+boot the same disk, with your changes. The terminal shows the VM's serial console and the ports:
 
 ```text
 ssh:     ssh -p 2222 user@localhost ...
-webconf: http://localhost:8080
+webconf: http://localhost:8080 ...
+```
+
+In the window the zynthian screen starts at 640x480, whatever `-R` says (*a known gap*): set the
+size once in the VM, in `/etc/default/zynthian`, and restart the session:
+
+```sh
+echo ZYNTHIAN_OUTPUT_MODE=1280x800 | sudo tee -a /etc/default/zynthian
+sudo systemctl restart greetd
 ```
 
 Useful options (`tools/run_qemu.sh -h` lists all):
@@ -112,35 +119,29 @@ Useful options (`tools/run_qemu.sh -h` lists all):
 | `-R WxH` | the screen size, default `800x480` (the V5 kit's display), e.g. `1280x800`, `1024x600` |
 | `-A hda` | an emulated Intel HDA sound card instead of virtio-sound (QEMU older than 8.2); `-A none` no sound |
 | `-n` | no OpenGL on the host: the guest renders in software (Mesa llvmpipe; usable, more CPU load) |
+| `-s 16G` | a bigger disk (the VM grows its root file system at the next boot) |
 | `-u` | download a newer image and start from it (discards the VM's changes) |
 | `-r` | start again from a fresh copy of the downloaded image |
 | `-p PORT`, `-w PORT` | other host ports for SSH and webconf (default 2222 and 8080, or the next free one) |
+| `--distro nura` | the [Nura image](#the-nura-image) instead |
 
 Closing the window stops the VM (better: shut zynthian down from its menu, or
 `ssh -p 2222 user@localhost sudo poweroff`).
 
 ## Way 2: plain QEMU
 
-The same VM with QEMU alone. Download the qcow2 disk (about 1.8 GB, an 8 GB disk inside;
-QEMU 5.1 or newer):
+The same VM with QEMU alone:
 
 ```sh
-curl -LO https://github.com/hjanetzek/nura-builds/releases/download/zynthian-latest/zynthian-qemu-amd64.qcow2
-qemu-img create -f qcow2 -b zynthian-qemu-amd64.qcow2 -F qcow2 zynthian-vm.qcow2
+curl -LO https://github.com/hjanetzek/arch-builds/releases/download/zynthian-latest/zynthian-arch-amd64.qcow2
+curl -LO https://github.com/hjanetzek/arch-builds/releases/download/zynthian-latest/zynthian-arch-amd64.qcow2.sha256
+sha256sum -c zynthian-arch-amd64.qcow2.sha256
+qemu-img create -f qcow2 -b zynthian-arch-amd64.qcow2 -F qcow2 zynthian-vm.qcow2
 ```
 
-The second line makes an overlay: the VM writes into `zynthian-vm.qcow2`, the download stays
-untouched (delete the overlay to start fresh). The overlay also boots with `run_qemu.sh
-zynthian-vm.qcow2` (the script's settings, its free-port search). Instead of the qcow2 you can
-take the raw image, which `run_qemu.sh` uses:
-
-```sh
-curl -LO https://github.com/hjanetzek/nura-builds/releases/download/zynthian-latest/zynthian-qemu-amd64.img.zst
-zstd -d zynthian-qemu-amd64.img.zst && truncate -s 8G zynthian-qemu-amd64.img
-# then below: file=zynthian-qemu-amd64.img,format=raw (instead of the qcow2 overlay)
-```
-
-Start it (the arguments `run_qemu.sh` uses):
+The last line makes an overlay: the VM writes into `zynthian-vm.qcow2`, the download stays
+untouched (delete the overlay to start fresh). A bigger disk: `qemu-img resize zynthian-vm.qcow2
+16G` before a boot. Start it:
 
 ```sh
 OVMF=/usr/share/ovmf/OVMF.fd              # Arch: /usr/share/edk2/x64/OVMF.4m.fd
@@ -151,16 +152,12 @@ qemu-system-x86_64 -nodefaults -machine q35 -enable-kvm -cpu host -smp 4 -m 4G \
   -device virtio-tablet-pci -device virtio-keyboard-pci \
   -netdev user,id=net,hostfwd=tcp:127.0.0.1:2222-:22,hostfwd=tcp:127.0.0.1:8080-:8080 \
   -device virtio-net-pci,netdev=net,romfile= \
-  -fw_cfg name=opt/org.tianocore/IPv4PXESupport,string=n \
-  -fw_cfg name=opt/org.tianocore/IPv6PXESupport,string=n \
-  -smbios type=1,sku=nura-screen=1280x800 \
   -device virtio-vga-gl,xres=1280,yres=800 -display gtk,gl=on,show-cursor=on \
   -audiodev pipewire,id=snd -device virtio-sound-pci,audiodev=snd \
   -serial mon:stdio
 ```
 
-- **Screen size**: the zynthian session reads it from `-smbios type=1,sku=nura-screen=WxH`; keep
-  `xres`/`yres` the same.
+- **Screen size**: as in Way 1, `ZYNTHIAN_OUTPUT_MODE` in the VM's `/etc/default/zynthian`.
 - **No OpenGL** on the host: `-device virtio-vga,xres=1280,yres=800 -display gtk,show-cursor=on`
   (the guest renders in software with Mesa's llvmpipe; the Qt UI works, with more CPU load).
 - **Sound**: QEMU older than 8.2: `-device intel-hda -device hda-duplex,audiodev=snd` instead of
@@ -175,13 +172,17 @@ qemu-system-x86_64 -nodefaults -machine q35 -enable-kvm -cpu host -smp 4 -m 4G \
 
 ## First steps
 
-- The zynthian UI starts in the window by itself (about a minute at the first boot, which
-  grows the disk). Click and drag for touch; `Ctrl+Alt+G` releases the mouse.
-- **Login**: user `user`, password `raspberry`. The VM's name is `nura-zynthian`.
-- **webconf**: <http://localhost:8080> (port 8080 in the VM, not 80).
-- **SSH**: `ssh -p 2222 user@localhost`.
+- The zynthian UI starts in the window by itself (about half a minute). Click and drag for
+  touch; `Ctrl+Alt+G` releases the mouse.
+- **Login**: user `user`, password `raspberry`; `sudo` asks for it. Change it (`passwd`) before
+  you put the VM on a network others reach.
+- **webconf**: <http://localhost:8080> (port 8080 in the VM, not 80), login `user` / `raspberry`.
+- **SSH**: `ssh -p 2222 user@localhost` (with the password; no keys in the image: `ssh-copy-id
+  -p 2222 user@localhost` adds yours).
 - **Remote control over the websocket** (CUIAs, the screen state): through webconf's bridge,
   `ws://localhost:8080/zynws`. The UI's own websocket (port 8370) listens inside the VM only.
+- **Sounds**: the image leaves out zynthian's factory content packs (about 2.1 GB), so the SFZ
+  chains of some factory snapshots stay silent. To add them: `sudo zynthian-factory-content`.
 
 ## The newest state
 
@@ -189,11 +190,20 @@ The image has the `zynthian-ui` package (zynthian-ui's `main`). The work in prog
 `testing` branch is the package `zynthian-ui-testing`; in the VM (SSH or the console):
 
 ```sh
-sudo apk update && sudo apk add zynthian-ui-testing && sudo systemctl restart tinydm
+sudo pacman -Syu zynthian-ui-testing    # pacman asks to remove zynthian-ui: answer y
+sudo systemctl restart greetd
 ```
 
-Back: `sudo apk del zynthian-ui-testing && sudo apk add zynthian-ui`, then restart the session the
-same way. More: [Nura: the newest state](nura.md#the-newest-state-zynthian-ui-testing).
+Back: `sudo pacman -S zynthian-ui`, then restart the session the same way. More:
+[Arch Linux: the newest state](arch.md#the-newest-state-zynthian-ui-testing).
+
+## The Nura image
+
+The VM with the system of the Nura devices (postmarketOS) instead:
+`tools/run_qemu.sh --distro nura` downloads `zynthian-qemu-amd64.img.zst` from nura-builds'
+release `zynthian-latest` into `~/.cache/nura-builds` (it needs `zstd` too) and sets its screen
+size itself. Login and ports are the same; it updates with `apk`
+([Nura images and packages](nura.md)).
 
 ## Limits
 
@@ -207,6 +217,8 @@ same way. More: [Nura: the newest state](nura.md#the-newest-state-zynthian-ui-te
 
 ## More
 
-- [Nura images and packages](nura.md): the same system on devices.
+- [Arch Linux packages](arch.md): the same packages on your own Arch desktop.
+- arch-builds' [qemu-image.md](https://github.com/hjanetzek/arch-builds/blob/main/docs/qemu-image.md):
+  how the image is built and what is in it.
 - zynthian-ui's [qemu-testing.md](https://github.com/hjanetzek/zynthian-ui/blob/main/docs/qemu-testing.md)
   and [QEMU and the base VM](../develop/vms.md): test VMs for development.

@@ -21,7 +21,7 @@ holds the newest images, replaced by each build (a release's build and the build
 | Image | Device |
 |---|---|
 | `zynthian-google-kukui.img.zst` | Lenovo IdeaPad Duet (aarch64) |
-| `zynthian-qemu-amd64.img.zst` | a QEMU VM on an x86-64 PC ([QEMU on Linux](qemu.md)) |
+| `zynthian-qemu-amd64.img.zst` | a QEMU VM on an x86-64 PC ([QEMU on Linux](qemu.md#the-nura-image), `run_qemu.sh --distro nura`) |
 
 Whether an image is the one of the current release: compare its sha256 with the one on the
 [Releases](../releases.md) page (`sha256sum zynthian-qemu-amd64.img.zst`).
