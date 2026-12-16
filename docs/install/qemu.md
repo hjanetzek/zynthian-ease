@@ -180,6 +180,29 @@ qemu-system-x86_64 -nodefaults -machine q35 -enable-kvm -cpu host -smp 4 -m 4G \
 - **Sounds**: the image leaves out zynthian's factory content packs (about 2.1 GB), so the SFZ
   chains of some factory snapshots stay silent. To add them: `sudo zynthian-factory-content`.
 
+## Keyboard cheat sheet
+
+**Hold `Esc` for about a second to open the main menu** (Add Chain, Snapshots, Admin, Power, …).
+Without it there is little you can do in an empty zynthian. Let go before two seconds: held
+longer, `Esc` opens the power menu.
+
+The keyboard stands in for zynthian's four switches and its encoders. Each switch knows three
+presses: short, bold (held about 0.3 to 2 seconds) and long (held over 2 seconds).
+
+| Key | Switch | Short | Bold (~1 s) | Long (> 2 s) |
+|---|---|---|---|---|
+| `Esc`, `Backspace`, `K` | Back | back (the mixer ↔ the launcher) | **main menu** | power menu |
+| `Enter`, `L` | Select | select / open (the chain's controls) | options of the item | |
+| `I` | Layer | | the chain view | help for the screen |
+| `O` | Learn / snapshot | | ZS3s (sub-snapshots) | snapshots |
+| arrow keys | | move the selection | | |
+| `,` / `.` | encoder 4 | value down / up; with `Shift`, `Ctrl`, `Shift+Ctrl`: encoders 3, 2, 1 | | |
+| `0`…`9` | | MIDI program change 0–9 | | |
+| `Space` / `Shift+Space` | | all notes off / all sounds off | | |
+| `M`, `A` | | start MIDI / audio recording (`Shift`: stop) | | |
+
+Mouse and touch work too: click for a tap, drag to scroll or turn a control.
+
 ## The newest state
 
 The image has the `zynthian-ui` package (zynthian-ui's `main`). The work in progress of its
