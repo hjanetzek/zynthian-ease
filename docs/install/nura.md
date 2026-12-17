@@ -7,34 +7,18 @@ Nura is a postmarketOS-based system for music devices. The
 zyncoder, zynthian-data, zynthian-webconf, the engines and LV2 plugins) as Alpine packages and
 device images on GitHub Actions, and publishes them as releases.
 
-<!-- ease:current-release --> Its components, package versions and image checksums are on the
-[Releases](../releases.md) page. The package repository and the `zynthian-latest` images follow
-zynthian-ui's `main` between releases (each push to `main` is built and published), so they can
-be newer than the release.
+<!-- ease:current-release --> Its components and package versions are on the
+[Releases](../releases.md) page. The package repository follows zynthian-ui's `main` between
+releases (each push to `main` is built and published), so it can be newer than the release.
 
 ## Images
 
-The release [`zynthian-latest`](https://github.com/hjanetzek/nura-builds/releases/tag/zynthian-latest)
-holds the newest images, replaced by each build (a release's build and the builds of zynthian-ui's
-`main`), for example:
-
-| Image | Device |
-|---|---|
-| `zynthian-google-kukui.img.zst` | Lenovo IdeaPad Duet (aarch64) |
-| `zynthian-qemu-amd64.img.zst` | a QEMU VM on an x86-64 PC ([QEMU on Linux](qemu.md#the-nura-image), `run_qemu.sh --distro nura`) |
-
-Whether an image is the one of the current release: compare its sha256 with the one on the
-[Releases](../releases.md) page (`sha256sum zynthian-qemu-amd64.img.zst`).
-
-Write an image to a card or disk (replace `/dev/sdX`, everything on it is lost):
-
-```sh
-zstd -d < zynthian-google-kukui.img.zst | sudo dd of=/dev/sdX bs=4M
-```
-
-<span class="todo">TODO</span> How to boot the image on each device (the Duet's boot steps,
-the QEMU command line), the first start, and which devices besides these get images (Raspberry
-Pi 4 with a kit, ODROID N2: not published yet). *Untested as written here.*
+nura-builds publishes no device images any more (since 2026-12-17): existing Nura devices update
+with `apk` (below). The only image is `zynthian-qemu-amd64.img.zst` in the release
+[`zynthian-latest`](https://github.com/hjanetzek/nura-builds/releases/tag/zynthian-latest),
+rebuilt weekly (Sunday) for the developers' builder and test VMs
+(`run_qemu.sh --distro nura`, [QEMU on Linux](qemu.md#the-nura-image)). To try zynthian in a VM,
+take the [Arch image](qemu.md) instead.
 
 ## Packages on an existing Nura / postmarketOS device
 

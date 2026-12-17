@@ -179,7 +179,8 @@ Back: `sudo pacman -S zynthian-ui`, then restart the session the same way. More:
 The VM with the system of the Nura devices (postmarketOS) instead:
 `tools/run_qemu.sh --distro nura` downloads `zynthian-qemu-amd64.img.zst` from nura-builds'
 release `zynthian-latest` into `~/.cache/nura-builds` (it needs `zstd` too) and sets its screen
-size itself. Login and ports are the same; it updates with `apk`
+size itself; the image is rebuilt weekly for the developers' VMs only. Login and ports are
+the same; it updates with `apk`
 ([Nura images and packages](nura.md)).
 
 ## Limits
