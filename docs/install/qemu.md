@@ -124,48 +124,6 @@ Useful options (`tools/run_qemu.sh -h` lists all):
 Closing the window stops the VM (better: shut zynthian down from its menu, or
 `ssh -p 2222 user@localhost sudo poweroff`).
 
-## Way 2: plain QEMU
-
-The same VM with QEMU alone:
-
-```sh
-curl -LO https://github.com/hjanetzek/arch-builds/releases/download/zynthian-latest/zynthian-arch-amd64.qcow2
-curl -LO https://github.com/hjanetzek/arch-builds/releases/download/zynthian-latest/zynthian-arch-amd64.qcow2.sha256
-sha256sum -c zynthian-arch-amd64.qcow2.sha256
-qemu-img create -f qcow2 -b zynthian-arch-amd64.qcow2 -F qcow2 zynthian-vm.qcow2
-```
-
-The last line makes an overlay: the VM writes into `zynthian-vm.qcow2`, the download stays
-untouched (delete the overlay to start fresh). A bigger disk: `qemu-img resize zynthian-vm.qcow2
-16G` before a boot. Start it:
-
-```sh
-OVMF=/usr/share/ovmf/OVMF.fd              # Arch: /usr/share/edk2/x64/OVMF.4m.fd
-qemu-system-x86_64 -nodefaults -machine q35 -enable-kvm -cpu host -smp 4 -m 4G \
-  -drive if=pflash,format=raw,readonly=on,file=$OVMF \
-  -drive file=zynthian-vm.qcow2,format=qcow2,if=none,id=disk,discard=unmap \
-  -device virtio-blk-pci,drive=disk,bootindex=0 \
-  -device virtio-tablet-pci -device virtio-keyboard-pci \
-  -netdev user,id=net,hostfwd=tcp:127.0.0.1:2222-:22,hostfwd=tcp:127.0.0.1:8080-:8080 \
-  -device virtio-net-pci,netdev=net,romfile= \
-  -device virtio-vga-gl,xres=1280,yres=800 -display gtk,gl=on,show-cursor=on \
-  -audiodev pipewire,id=snd -device virtio-sound-pci,audiodev=snd \
-  -serial mon:stdio
-```
-
-- **Screen size**: as in Way 1, `ZYNTHIAN_OUTPUT_MODE` in the VM's `/etc/default/zynthian`.
-- **No OpenGL** on the host: `-device virtio-vga,xres=1280,yres=800 -display gtk,show-cursor=on`
-  (the guest renders in software with Mesa's llvmpipe; the Qt UI works, with more CPU load).
-- **Sound**: QEMU older than 8.2: `-device intel-hda -device hda-duplex,audiodev=snd` instead of
-  `virtio-sound-pci`; QEMU older than 8.1 (or no PipeWire): `-audiodev pa,id=snd`. No sound:
-  leave out both lines.
-- The ports listen on your own machine only (`127.0.0.1`). If 2222 or 8080 is taken on your
-  machine, QEMU stops with `Could not set up host forwarding rule`: change the first number of
-  that `hostfwd` (e.g. `hostfwd=tcp:127.0.0.1:8081-:8080`, then webconf is
-  <http://localhost:8081>). `run_qemu.sh` picks the next free port itself.
-- `-serial mon:stdio` puts the console in the terminal (`Ctrl-A x` quits QEMU, `Ctrl-A c`
-  switches to QEMU's monitor and back).
-
 ## First steps
 
 - The zynthian UI starts in the window by itself (about half a minute). Click and drag for
@@ -241,3 +199,45 @@ size itself. Login and ports are the same; it updates with `apk`
   how the image is built and what is in it.
 - zynthian-ui's [qemu-testing.md](https://github.com/hjanetzek/zynthian-ui/blob/main/docs/qemu-testing.md)
   and [QEMU and the base VM](../develop/vms.md): test VMs for development.
+
+## Way 2: plain QEMU
+
+The same VM with QEMU alone:
+
+```sh
+curl -LO https://github.com/hjanetzek/arch-builds/releases/download/zynthian-latest/zynthian-arch-amd64.qcow2
+curl -LO https://github.com/hjanetzek/arch-builds/releases/download/zynthian-latest/zynthian-arch-amd64.qcow2.sha256
+sha256sum -c zynthian-arch-amd64.qcow2.sha256
+qemu-img create -f qcow2 -b zynthian-arch-amd64.qcow2 -F qcow2 zynthian-vm.qcow2
+```
+
+The last line makes an overlay: the VM writes into `zynthian-vm.qcow2`, the download stays
+untouched (delete the overlay to start fresh). A bigger disk: `qemu-img resize zynthian-vm.qcow2
+16G` before a boot. Start it:
+
+```sh
+OVMF=/usr/share/ovmf/OVMF.fd              # Arch: /usr/share/edk2/x64/OVMF.4m.fd
+qemu-system-x86_64 -nodefaults -machine q35 -enable-kvm -cpu host -smp 4 -m 4G \
+  -drive if=pflash,format=raw,readonly=on,file=$OVMF \
+  -drive file=zynthian-vm.qcow2,format=qcow2,if=none,id=disk,discard=unmap \
+  -device virtio-blk-pci,drive=disk,bootindex=0 \
+  -device virtio-tablet-pci -device virtio-keyboard-pci \
+  -netdev user,id=net,hostfwd=tcp:127.0.0.1:2222-:22,hostfwd=tcp:127.0.0.1:8080-:8080 \
+  -device virtio-net-pci,netdev=net,romfile= \
+  -device virtio-vga-gl,xres=1280,yres=800 -display gtk,gl=on,show-cursor=on \
+  -audiodev pipewire,id=snd -device virtio-sound-pci,audiodev=snd \
+  -serial mon:stdio
+```
+
+- **Screen size**: as in Way 1, `ZYNTHIAN_OUTPUT_MODE` in the VM's `/etc/default/zynthian`.
+- **No OpenGL** on the host: `-device virtio-vga,xres=1280,yres=800 -display gtk,show-cursor=on`
+  (the guest renders in software with Mesa's llvmpipe; the Qt UI works, with more CPU load).
+- **Sound**: QEMU older than 8.2: `-device intel-hda -device hda-duplex,audiodev=snd` instead of
+  `virtio-sound-pci`; QEMU older than 8.1 (or no PipeWire): `-audiodev pa,id=snd`. No sound:
+  leave out both lines.
+- The ports listen on your own machine only (`127.0.0.1`). If 2222 or 8080 is taken on your
+  machine, QEMU stops with `Could not set up host forwarding rule`: change the first number of
+  that `hostfwd` (e.g. `hostfwd=tcp:127.0.0.1:8081-:8080`, then webconf is
+  <http://localhost:8081>). `run_qemu.sh` picks the next free port itself.
+- `-serial mon:stdio` puts the console in the terminal (`Ctrl-A x` quits QEMU, `Ctrl-A c`
+  switches to QEMU's monitor and back).
