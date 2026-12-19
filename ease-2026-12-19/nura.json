@@ -1,0 +1,10 @@
+{
+ "release": "ease-2026-12-19",
+ "key": "ease-2026-12-19",
+ "builder": "nura",
+ "status": "failure",
+ "manifest_url": "",
+ "run_url": "https://github.com/hjanetzek/nura-builds/actions/runs/50500602580",
+ "dry_run": false,
+ "received": "2026-12-19T14:45:26Z"
+}
