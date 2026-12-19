@@ -10,11 +10,11 @@ jalv, data, engines from the [Arch](arch.md) or [Nura](nura.md) packages): nothi
 
 ```sh
 git clone -b main https://github.com/hjanetzek/zynthian-ui     # the fork's default branch is tomita
-git clone -b nura https://github.com/hjanetzek/zyncoder         # next to it: zynthian-ui's zyncoder link
+git clone -b ease https://github.com/hjanetzek/zyncoder         # next to it: zynthian-ui's zyncoder link
 cd zynthian-ui
 ```
 
-The fork's `main` goes with the zyncoder fork's `nura` branch (the one the packages are built from).
+The fork's `main` goes with the zyncoder fork's `ease` branch (the one the packages are built from).
 
 ## Run it
 
