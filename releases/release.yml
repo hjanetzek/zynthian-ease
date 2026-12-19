@@ -17,11 +17,11 @@ schema: 1
 # release: ease-2026-12-20   # optional; default ease-<UTC date>, -2, -3, ... when taken
 components:
   zynthian-ui:       { repo: hjanetzek/zynthian-ui,        ref: main }
-  zyncoder:          { repo: hjanetzek/zyncoder,           ref: nura }
-  zynthian-webconf:  { repo: hjanetzek/zynthian-webconf,   ref: nura }
-  zynthian-packages: { repo: hjanetzek/zynthian-packages,  ref: nura }
+  zyncoder:          { repo: hjanetzek/zyncoder,           ref: ease }
+  zynthian-webconf:  { repo: hjanetzek/zynthian-webconf,   ref: ease }
+  zynthian-packages: { repo: hjanetzek/zynthian-packages,  ref: ease }
   uniwidgets:        { repo: hjanetzek/uniwidgets,         ref: v0.2.0 }
-  zynthian-jalv:     { repo: hjanetzek/jalv,               ref: nura }
+  zynthian-jalv:     { repo: hjanetzek/jalv,               ref: ease }
   fm1player-lv2:     { repo: hjanetzek/fm1player-zynthian, ref: device-panel }
   # mdt-lv2: two plugins, pinned at different commits (tags: <release>-edrumsynth-lv2, -mdt-va-lv2)
   edrumsynth-lv2:    { repo: hjanetzek/mdt-lv2,            ref: main }
