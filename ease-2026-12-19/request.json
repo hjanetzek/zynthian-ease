@@ -1,0 +1,88 @@
+{
+ "schema": 1,
+ "key": "ease-2026-12-19",
+ "release": "ease-2026-12-19",
+ "dry_run": false,
+ "date": "2026-12-19T14:44:52Z",
+ "spec": {
+  "repo": "hjanetzek/zynthian-ease",
+  "path": "releases/release.yml",
+  "commit": "c228fa6acdd8a736b0bbdc971b183f62a02f77de"
+ },
+ "run": "https://github.com/hjanetzek/zynthian-ease/actions/runs/50500552916",
+ "components": {
+  "anton-ctrl": {
+   "repo": "hjanetzek/anton-ctrl",
+   "ref": "main",
+   "commit": "036a5eb8c4fd8fcd854f47976b81b2559173e49e"
+  },
+  "edrumsynth-lv2": {
+   "repo": "hjanetzek/mdt-lv2",
+   "ref": "main",
+   "commit": "67171b84ece0652aebac3cbe95a14fbef51938e5"
+  },
+  "fm1player-lv2": {
+   "repo": "hjanetzek/fm1player-zynthian",
+   "ref": "device-panel",
+   "commit": "009f05ed8edf8fb657ee30294aca088ae8c2ae59"
+  },
+  "mdt-va-lv2": {
+   "repo": "hjanetzek/mdt-lv2",
+   "ref": "c25cd617ecbf4d72d15358a3a4d4b28a2830fd9b",
+   "commit": "c25cd617ecbf4d72d15358a3a4d4b28a2830fd9b"
+  },
+  "uniwidgets": {
+   "repo": "hjanetzek/uniwidgets",
+   "ref": "v0.2.0",
+   "commit": "8ef3fde5d420bc6960dabe53b9f28d0b7e6fc868"
+  },
+  "zyncoder": {
+   "repo": "hjanetzek/zyncoder",
+   "ref": "ease",
+   "commit": "f83995040e7230a9caa169212b4adf02f98f1918"
+  },
+  "zynthian-jalv": {
+   "repo": "hjanetzek/jalv",
+   "ref": "ease",
+   "commit": "b8992773a258f38465b42ade63ad0e60f65fd8e6"
+  },
+  "zynthian-packages": {
+   "repo": "hjanetzek/zynthian-packages",
+   "ref": "ease",
+   "commit": "e062e1ef6968f50d2391d0295f200c57de962dda"
+  },
+  "zynthian-ui": {
+   "repo": "hjanetzek/zynthian-ui",
+   "ref": "main",
+   "commit": "858917702bd59251d91d759aca7847f73d27abd7"
+  },
+  "zynthian-webconf": {
+   "repo": "hjanetzek/zynthian-webconf",
+   "ref": "ease",
+   "commit": "a5222609943c1634fd765ab4cc32b18525011457"
+  }
+ },
+ "builders": {
+  "arch": {
+   "repo": "hjanetzek/arch-builds",
+   "arches": [
+    "x86_64",
+    "aarch64"
+   ],
+   "images": {}
+  },
+  "nura": {
+   "repo": "hjanetzek/nura-builds",
+   "arches": [
+    "aarch64",
+    "x86_64",
+    "armv7"
+   ],
+   "images": {
+    "x86_64": [
+     "qemu-amd64"
+    ]
+   }
+  }
+ }
+}
