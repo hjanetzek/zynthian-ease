@@ -1,0 +1,10 @@
+{
+ "release": "ease-2026-12-19",
+ "key": "ease-2026-12-19",
+ "builder": "arch",
+ "status": "failure",
+ "manifest_url": "",
+ "run_url": "https://github.com/hjanetzek/arch-builds/actions/runs/50500602191",
+ "dry_run": false,
+ "received": "2026-12-19T14:45:18Z"
+}
